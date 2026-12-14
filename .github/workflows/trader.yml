@@ -3,20 +3,43 @@ name: Hybrid AI Trader
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: hybrid-trader
+  cancel-in-progress: false
+
 jobs:
   trader:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
 
       - name: Check Python
         run: python3 --version
 
       - name: Fetch market data
         run: python3 market_data.py
-        
+
       - name: Initialize portfolios
         run: python3 portfolio.py
 
+      - name: Save portfolio state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add portfolios.json
+
+          if git diff --cached --quiet; then
+            echo "No portfolio changes"
+          else
+            git commit -m "Update virtual portfolios"
+            git push
+            echo "Portfolio state saved successfully"
+          fi
