@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from trader import get_equity, execute_sell
+from execution import get_equity, execute_sell
 
 
 MAX_DRAWDOWN = 0.15
