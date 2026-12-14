@@ -1,14 +1,13 @@
-from groq import Groq, APIStatusError
 import json
+import math
 import os
 from datetime import datetime, timezone
-from urllib.request import Request, urlopen
-from urllib.error import HTTPError, URLError
+
+from groq import Groq, APIStatusError, APIConnectionError, APITimeoutError
 
 from strategy import ASSETS, analyze_asset
 
 
-GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 MODEL = "openai/gpt-oss-120b"
 
 VALID_ACTIONS = {"BUY", "SELL", "HOLD"}
@@ -39,6 +38,12 @@ def ask_groq(market_data):
     if not api_key:
         raise RuntimeError("GROQ_API_KEY is missing")
 
+    client = Groq(
+        api_key=api_key,
+        timeout=60.0,
+        max_retries=0
+    )
+
     system_prompt = (
         "You are a cautious paper-trading market analyst. "
         "Analyze only the supplied market data. "
@@ -48,12 +53,15 @@ def ask_groq(market_data):
         "BUY means a potential long position. "
         "SELL means closing an existing long position, not shorting. "
         "Prefer HOLD when evidence is weak or contradictory. "
-        "Return one decision per asset. "
-        "Respond with valid JSON only."
+        "Return exactly one decision per asset. "
+        "Each decision must contain symbol, action, confidence, reason. "
+        "Confidence must be a number between 0 and 1. "
+        "Return a JSON object with a decisions array. "
+        "Do not include Markdown formatting."
     )
 
     user_prompt = {
-        "task": "Analyze the market and suggest paper-trading actions",
+        "task": "Analyze market data and suggest paper-trading actions",
         "market_data": market_data,
         "required_output": {
             "decisions": [
@@ -67,44 +75,36 @@ def ask_groq(market_data):
         }
     }
 
-    payload = {
-        "model": MODEL,
-        "messages": [
-            {
-                "role": "system",
-                "content": system_prompt
-            },
-            {
-                "role": "user",
-                "content": json.dumps(user_prompt)
-            }
-        ],
-        "temperature": 0.2,
-        "max_completion_tokens": 1500,
-        "response_format": {
-            "type": "json_object"
-        }
-    }
-
-    request = Request(
-        GROQ_URL,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json"
-        },
-        method="POST"
-    )
+    print("Sending request to Groq...")
 
     try:
-        with urlopen(request, timeout=60) as response:
-            result = json.load(response)
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[
+                {
+                    "role": "system",
+                    "content": system_prompt
+                },
+                {
+                    "role": "user",
+                    "content": json.dumps(user_prompt)
+                }
+            ],
+            temperature=0.2,
+            max_completion_tokens=1500,
+            response_format={
+                "type": "json_object"
+            }
+        )
 
-    except HTTPError as error:
+    except APIStatusError as error:
+        print(f"Groq HTTP status: {error.status_code}")
+
         try:
-            error_data = json.loads(
-                error.read().decode("utf-8")
-            )
+            error_data = error.response.json()
+
+            if not isinstance(error_data, dict):
+                error_data = {}
 
             details = error_data.get("error", {})
 
@@ -114,35 +114,44 @@ def ask_groq(market_data):
             error_type = details.get("type", "unknown")
             error_code = details.get("code", "unknown")
 
-        except (ValueError, UnicodeDecodeError, AttributeError):
-            error_type = "unknown"
-            error_code = "unknown"
+            print(f"Groq error type: {error_type}")
+            print(f"Groq error code: {error_code}")
 
-        print(f"Groq HTTP status: {error.code}")
-        print(f"Groq error type: {error_type}")
-        print(f"Groq error code: {error_code}")
+            if error_code in {
+                "model_permission_blocked_org",
+                "model_permission_blocked_project"
+            }:
+                print("The selected model is blocked by permissions")
 
-        if error_code in {
-            "model_permission_blocked_org",
-            "model_permission_blocked_project"
-        }:
-            print("The selected model is blocked by permissions")
+        except (ValueError, AttributeError):
+            print("Groq returned a non-JSON error response")
 
         raise RuntimeError(
-            f"Groq API request failed: HTTP {error.code}"
-        ) from error
+            f"Groq API request failed: HTTP {error.status_code}"
+        ) from None
 
-    except URLError as error:
+    except (APIConnectionError, APITimeoutError) as error:
         raise RuntimeError(
-            "Groq API connection failed"
-        ) from error
+            "Groq connection failed or timed out"
+        ) from None
 
-    content = result["choices"][0]["message"]["content"]
+    if not response.choices:
+        raise ValueError("Groq returned no choices")
+
+    content = response.choices[0].message.content
 
     if not content:
         raise ValueError("Groq returned empty content")
 
-    return json.loads(content)
+    try:
+        result = json.loads(content)
+
+    except json.JSONDecodeError:
+        raise ValueError(
+            "Groq returned invalid JSON"
+        ) from None
+
+    return result
 
 
 def validate_decisions(response, market_data):
@@ -154,35 +163,42 @@ def validate_decisions(response, market_data):
     if not isinstance(decisions, list):
         raise ValueError("Missing decisions list")
 
-    expected = {item["symbol"] for item in market_data}
-    received = set()
+    expected = {
+        item["symbol"]
+        for item in market_data
+    }
 
+    received = set()
     validated = []
 
     for item in decisions:
         if not isinstance(item, dict):
-            raise ValueError("Invalid decision")
+            raise ValueError("Invalid decision object")
 
         symbol = item.get("symbol")
         action = item.get("action")
         confidence = item.get("confidence")
         reason = item.get("reason")
 
-        if symbol not in expected or symbol in received:
-            raise ValueError("Invalid or duplicate symbol")
+        if symbol not in expected:
+            raise ValueError("Unknown asset symbol")
+
+        if symbol in received:
+            raise ValueError("Duplicate asset symbol")
 
         if action not in VALID_ACTIONS:
-            raise ValueError("Invalid action")
+            raise ValueError("Invalid trading action")
 
         if (
             isinstance(confidence, bool)
             or not isinstance(confidence, (int, float))
+            or not math.isfinite(confidence)
             or not 0 <= confidence <= 1
         ):
-            raise ValueError("Invalid confidence")
+            raise ValueError("Invalid confidence value")
 
         if not isinstance(reason, str) or not reason.strip():
-            raise ValueError("Invalid reason")
+            raise ValueError("Invalid decision reason")
 
         received.add(symbol)
 
@@ -194,23 +210,36 @@ def validate_decisions(response, market_data):
         })
 
     if received != expected:
-        raise ValueError("AI did not analyze all assets")
+        raise ValueError(
+            "AI did not analyze all required assets"
+        )
 
     return validated
 
 
 def main():
     print("AI TRADER - GROQ")
-    print("Time:", datetime.now(timezone.utc).isoformat())
+    print(
+        "Time:",
+        datetime.now(timezone.utc).isoformat()
+    )
     print("Model:", MODEL)
     print("-" * 60)
 
     market_data = get_market_data()
 
-    print("Market data loaded:", len(market_data), "assets")
+    print(
+        "Market data loaded:",
+        len(market_data),
+        "assets"
+    )
 
     response = ask_groq(market_data)
-    decisions = validate_decisions(response, market_data)
+
+    decisions = validate_decisions(
+        response,
+        market_data
+    )
 
     print("-" * 60)
 
