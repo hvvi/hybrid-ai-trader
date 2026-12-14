@@ -68,9 +68,23 @@ def execute_buy(
 
         max_total_value = equity * MAX_TOTAL_EXPOSURE
 
+        bid_price = prices.get(symbol)
+
+        if bid_price is None or bid_price <= 0:
+            raise ValueError("Missing valid BID price")
+
+        bid_ask_ratio = bid_price / price
+
+        # Account for fees and spread when limiting exposure.
+        denominator = (
+            bid_ask_ratio * (1 - MAX_TOTAL_EXPOSURE)
+            + MAX_TOTAL_EXPOSURE * FEE_RATE
+        )
+
         available_exposure = max(
             0.0,
-            max_total_value - current_exposure
+            (max_total_value - current_exposure)
+            / denominator
         )
 
         max_position_value = min(
