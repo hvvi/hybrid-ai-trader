@@ -8,25 +8,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Check Python
-        run: |
-          python3 --version
+        run: python3 --version
 
-      - name: Test virtual portfolios
-        run: |
-          python3 - <<'PY'
-          from datetime import datetime, timezone
-
-          portfolios = {
-              "AI Trader": 100.0,
-              "Algorithmic Trader": 100.0
-          }
-
-          print("HYBRID AI TRADER")
-          print("Time:", datetime.now(timezone.utc).isoformat())
-
-          for name, balance in portfolios.items():
-              print(f"{name}: ${balance:.2f}")
-
-          print("Status: OK")
-          PY
+      - name: Fetch market data
+        run: python3 market_data.py
