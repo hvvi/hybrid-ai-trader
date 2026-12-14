@@ -3,13 +3,40 @@
     "cash": 100.0,
     "positions": {},
     "trades": [],
-    "created_at": "2026-12-14T15:32:06.705725+00:00"
+    "created_at": "2026-12-14T15:32:06.705725+00:00",
+    "ai_decisions": [
+      {
+        "time": "2026-12-14T17:27:25.981857+00:00",
+        "model": "openai/gpt-oss-120b",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "HOLD",
+            "confidence": 0.62,
+            "reason": "24h momentum is negative and the fast EMA (46984.72) is below the slow EMA (47241.41), indicating a downtrend; with no existing position and limited cash, the prudent choice is to hold."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.61,
+            "reason": "Negative 24h momentum and fast EMA (1458.78) below slow EMA (1464.67) suggest bearish pressure; without a position and cash constraints, holding is appropriate."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "HOLD",
+            "confidence": 0.6,
+            "reason": "Momentum is slightly negative and fast EMA (57.44) is just under slow EMA (57.52), indicating no clear upside; given no current holdings, the safe action is to hold."
+          }
+        ]
+      }
+    ],
+    "last_processed_candle": "2026-12-14T16:00:00+00:00"
   },
   "Algorithmic Trader": {
     "cash": 100.0,
     "positions": {},
     "trades": [],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-14T15:00:00+00:00"
+    "last_processed_candle": "2026-12-14T16:00:00+00:00"
   }
 }
