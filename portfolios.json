@@ -76,15 +76,40 @@
             "reason": "Slight negative momentum and fast EMA just below slow EMA provide insufficient bullish signal to justify a new position."
           }
         ]
+      },
+      {
+        "time": "2026-12-14T18:06:02.107665+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-14T17:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "HOLD",
+            "confidence": 0.72,
+            "reason": "24h momentum is negative and the fast EMA is below the slow EMA, indicating a downtrend; price is also below both EMAs, so no clear bullish signal."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.71,
+            "reason": "Negative 24h momentum and fast EMA below slow EMA show bearish pressure; price sits beneath both EMAs, providing insufficient upside to justify a purchase."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "HOLD",
+            "confidence": 0.7,
+            "reason": "Momentum is down and the fast EMA is slightly below the slow EMA, with price below both averages, suggesting continued weakness; therefore a hold is prudent."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-14T16:00:00+00:00"
+    "last_processed_candle": "2026-12-14T17:00:00+00:00"
   },
   "Algorithmic Trader": {
     "cash": 100.0,
     "positions": {},
     "trades": [],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-14T16:00:00+00:00"
+    "last_processed_candle": "2026-12-14T17:00:00+00:00"
   }
 }
