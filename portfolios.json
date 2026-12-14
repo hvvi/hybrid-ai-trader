@@ -103,13 +103,25 @@
         ]
       }
     ],
-    "last_processed_candle": "2026-12-14T17:00:00+00:00"
+    "last_processed_candle": "2026-12-14T17:00:00+00:00",
+    "equity_history": [
+      {
+        "time": "2026-12-14T18:44:18.537253+00:00",
+        "equity": 100.0
+      }
+    ]
   },
   "Algorithmic Trader": {
     "cash": 100.0,
     "positions": {},
     "trades": [],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-14T17:00:00+00:00"
+    "last_processed_candle": "2026-12-14T17:00:00+00:00",
+    "equity_history": [
+      {
+        "time": "2026-12-14T18:44:18.537253+00:00",
+        "equity": 100.0
+      }
+    ]
   }
 }
