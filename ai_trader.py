@@ -1,6 +1,7 @@
 import json
 import math
 import os
+
 from datetime import datetime, timezone
 
 from groq import (
@@ -11,21 +12,29 @@ from groq import (
 )
 
 from strategy import ASSETS, analyze_asset
+from market_data import get_quote
 from portfolio import load_portfolios, save_portfolios
+
 from trader import (
     execute_buy,
     execute_sell,
-    get_equity
+    get_equity,
+    get_exposure,
+    MAX_POSITION_PERCENT,
+    MAX_TOTAL_EXPOSURE,
+    FEE_RATE
 )
 
 
 MODEL = "openai/gpt-oss-120b"
 PORTFOLIO_NAME = "AI Trader"
 
+INITIAL_BALANCE = 100.0
+
 VALID_ACTIONS = {"BUY", "SELL", "HOLD"}
 
-MAX_BUY_CONFIDENCE_THRESHOLD = 0.65
-MAX_SELL_CONFIDENCE_THRESHOLD = 0.60
+BUY_CONFIDENCE_THRESHOLD = 0.65
+SELL_CONFIDENCE_THRESHOLD = 0.60
 
 
 def get_market_data():
@@ -46,6 +55,38 @@ def get_market_data():
     return results
 
 
+def get_candle_time(market_data):
+    candle_times = {
+        item["candle_time"]
+        for item in market_data
+    }
+
+    if len(candle_times) != 1:
+        raise ValueError(
+            "Market candles are not synchronized"
+        )
+
+    return candle_times.pop()
+
+
+def get_market_quotes():
+    quotes = {}
+
+    for symbol in ASSETS:
+        quote = get_quote(symbol)
+
+        quotes[symbol] = quote
+
+        print(
+            f"{symbol}: "
+            f"BID=${quote['bid']:.4f} "
+            f"ASK=${quote['ask']:.4f} "
+            f"Spread={quote['spread_percent']:.4f}%"
+        )
+
+    return quotes
+
+
 def ask_groq(market_data, portfolio):
     api_key = os.environ.get("GROQ_API_KEY")
 
@@ -60,30 +101,28 @@ def ask_groq(market_data, portfolio):
 
     system_prompt = (
         "You are an autonomous paper-trading analyst. "
-        "Your task is to evaluate market data and suggest "
-        "BUY, SELL or HOLD decisions for a simulated portfolio. "
+        "Analyze only the supplied market data. "
+        "Do not invent news, prices or indicators. "
 
-        "Use only the provided information. "
-        "Do not invent market news or indicators. "
+        "Return BUY, SELL or HOLD for each asset. "
+        "BUY opens a long position. "
+        "SELL closes an existing position. "
+        "Never use leverage or short selling. "
 
-        "BUY means opening a long position. "
-        "SELL means closing an existing long position. "
-        "Never recommend short selling or leverage. "
+        "Fractional trading is allowed for all assets. "
+        "Position limits are in USD, not whole units. "
+        "Never reject BUY based on unit price. "
         "Fractional trading is allowed for all assets. "
         "The $25 position limit is in USD, not whole units; never reject BUY based on unit price. "
 
-        "Consider momentum, EMA trends, current holdings "
-        "and available cash. "
+        "Consider momentum, EMA trends, holdings and cash. "
+        "Prefer HOLD when evidence is weak. "
 
-        "Prefer HOLD when evidence is insufficient. "
-
-        "Return exactly one decision for each asset. "
-        "Every decision must include symbol, action, "
+        "Return exactly one decision per asset. "
+        "Each decision requires symbol, action, "
         "confidence and reason. "
 
         "Confidence must be between 0 and 1. "
-        "It is a subjective assessment, not a probability. "
-
         "Return valid JSON with a decisions array only."
     )
 
@@ -95,7 +134,9 @@ def ask_groq(market_data, portfolio):
             "positions": portfolio["positions"]
         },
         "risk_limits": {
-            "max_new_position_percent": 25,
+            "max_position_percent": MAX_POSITION_PERCENT * 100,
+            "max_total_exposure_percent": MAX_TOTAL_EXPOSURE * 100,
+            "fee_percent": FEE_RATE * 100,
             "leverage": False,
             "short_selling": False
         },
@@ -138,23 +179,26 @@ def ask_groq(market_data, portfolio):
 
         try:
             error_data = error.response.json()
-            details = error_data.get("error", {})
 
-            if isinstance(details, dict):
-                print(
-                    "Groq error type:",
-                    details.get("type", "unknown")
-                )
-                print(
-                    "Groq error code:",
-                    details.get("code", "unknown")
-                )
+            if isinstance(error_data, dict):
+                details = error_data.get("error", {})
+
+                if isinstance(details, dict):
+                    print(
+                        "Groq error type:",
+                        details.get("type", "unknown")
+                    )
+
+                    print(
+                        "Groq error code:",
+                        details.get("code", "unknown")
+                    )
 
         except (ValueError, AttributeError):
-            print("Groq returned a non-JSON error response")
+            print("Groq returned a non-JSON error")
 
         raise RuntimeError(
-            f"Groq API request failed: HTTP {error.status_code}"
+            f"Groq API failed: HTTP {error.status_code}"
         ) from None
 
     except (APIConnectionError, APITimeoutError):
@@ -174,7 +218,9 @@ def ask_groq(market_data, portfolio):
         return json.loads(content)
 
     except json.JSONDecodeError:
-        raise ValueError("Groq returned invalid JSON") from None
+        raise ValueError(
+            "Groq returned invalid JSON"
+        ) from None
 
 
 def validate_decisions(response, market_data):
@@ -218,10 +264,10 @@ def validate_decisions(response, market_data):
             or not math.isfinite(confidence)
             or not 0 <= confidence <= 1
         ):
-            raise ValueError("Invalid confidence value")
+            raise ValueError("Invalid confidence")
 
         if not isinstance(reason, str) or not reason.strip():
-            raise ValueError("Invalid decision reason")
+            raise ValueError("Invalid reason")
 
         received.add(symbol)
 
@@ -234,62 +280,61 @@ def validate_decisions(response, market_data):
 
     if received != expected:
         raise ValueError(
-            "AI did not analyze all required assets"
+            "AI did not analyze all assets"
         )
 
     return validated
 
 
-def execute_ai_decisions(portfolio, decisions, market_data):
+def execute_ai_decisions(
+    portfolio,
+    decisions,
+    market_data,
+    quotes
+):
     timestamp = datetime.now(timezone.utc).isoformat()
 
-    prices = {
-        item["symbol"]: item["price"]
-        for item in market_data
-    }
-
-    # Prevent duplicate processing of the same market snapshot.
-    candle_times = {
-        item["candle_time"]
-        for item in market_data
-    }
-
-    if len(candle_times) != 1:
-        raise ValueError("Market candles are not synchronized")
-
-    candle_time = candle_times.pop()
+    candle_time = get_candle_time(market_data)
 
     if portfolio.get("last_processed_candle") == candle_time:
-        print("This candle has already been processed")
+        print("Candle already processed")
         return False
 
-    equity_before = get_equity(portfolio, prices)
+    bid_prices = {
+        symbol: quote["bid"]
+        for symbol, quote in quotes.items()
+    }
+
+    equity_before = get_equity(
+        portfolio,
+        bid_prices
+    )
 
     print("-" * 60)
     print(f"Starting equity: ${equity_before:.2f}")
 
-    # Close existing positions first.
+    # Step 1: Close existing positions at BID.
     for decision in decisions:
         symbol = decision["symbol"]
 
         if (
             decision["action"] == "SELL"
-            and decision["confidence"] >= MAX_SELL_CONFIDENCE_THRESHOLD
+            and decision["confidence"] >= SELL_CONFIDENCE_THRESHOLD
             and symbol in portfolio["positions"]
         ):
             execute_sell(
                 portfolio,
                 symbol,
-                prices[symbol],
+                quotes[symbol]["bid"],
                 timestamp
             )
 
-    # Select the strongest eligible BUY.
+    # Step 2: Select the strongest eligible BUY.
     candidates = [
         decision
         for decision in decisions
         if decision["action"] == "BUY"
-        and decision["confidence"] >= MAX_BUY_CONFIDENCE_THRESHOLD
+        and decision["confidence"] >= BUY_CONFIDENCE_THRESHOLD
         and decision["symbol"] not in portfolio["positions"]
     ]
 
@@ -300,31 +345,55 @@ def execute_ai_decisions(portfolio, decisions, market_data):
 
     if candidates:
         best = candidates[0]
+        symbol = best["symbol"]
 
-        current_equity = get_equity(portfolio, prices)
+        current_equity = get_equity(
+            portfolio,
+            bid_prices
+        )
 
         execute_buy(
             portfolio,
-            best["symbol"],
-            prices[best["symbol"]],
+            symbol,
+            quotes[symbol]["ask"],
             timestamp,
-            current_equity
+            current_equity,
+            prices=bid_prices
         )
+
     else:
         print("No eligible BUY opportunities")
 
     portfolio["last_processed_candle"] = candle_time
 
-    equity_after = get_equity(portfolio, prices)
+    equity_after = get_equity(
+        portfolio,
+        bid_prices
+    )
 
-    profit = equity_after - 100.0
-    profit_percent = profit / 100.0 * 100
+    exposure = get_exposure(
+        portfolio,
+        bid_prices
+    )
+
+    exposure_percent = (
+        exposure / equity_after * 100
+        if equity_after > 0
+        else 0
+    )
+
+    profit = equity_after - INITIAL_BALANCE
+    profit_percent = (
+        profit / INITIAL_BALANCE * 100
+    )
 
     print("-" * 60)
+
     print(f"Cash: ${portfolio['cash']:.2f}")
     print(f"Equity: ${equity_after:.2f}")
     print(f"Total P/L: ${profit:+.2f}")
     print(f"Return: {profit_percent:+.2f}%")
+    print(f"Exposure: {exposure_percent:.2f}%")
     print(f"Open positions: {len(portfolio['positions'])}")
 
     return True
@@ -332,13 +401,17 @@ def execute_ai_decisions(portfolio, decisions, market_data):
 
 def main():
     print("AI TRADER - GROQ")
-    print("Time:", datetime.now(timezone.utc).isoformat())
+    print(
+        "Time:",
+        datetime.now(timezone.utc).isoformat()
+    )
     print("Model:", MODEL)
     print("-" * 60)
 
     portfolios = load_portfolios()
     portfolio = portfolios[PORTFOLIO_NAME]
 
+    # Analyze historical market data.
     market_data = get_market_data()
 
     print(
@@ -347,26 +420,23 @@ def main():
         "assets"
     )
 
-    # Check candle synchronization before requesting AI.
-    candle_times = {
-        item["candle_time"]
-        for item in market_data
-    }
+    candle_time = get_candle_time(market_data)
 
-    if len(candle_times) != 1:
-        raise ValueError("Market candles are not synchronized")
-
-    candle_time = candle_times.pop()
-
-    # Skip the AI request if this candle was already processed.
+    # Avoid unnecessary AI requests.
     if portfolio.get("last_processed_candle") == candle_time:
         print("Candle already processed")
         print("Groq request skipped")
         print("AI analysis status: OK")
         return
 
-    # Request AI analysis only for a new candle.
-    response = ask_groq(market_data, portfolio)
+    # Fetch current BID/ASK quotes before requesting AI.
+    quotes = get_market_quotes()
+
+    # Request AI decisions.
+    response = ask_groq(
+        market_data,
+        portfolio
+    )
 
     decisions = validate_decisions(
         response,
@@ -381,20 +451,25 @@ def main():
         print(f"Confidence: {decision['confidence']:.2f}")
         print(f"Reason: {decision['reason']}")
 
+    # Record AI decisions.
     portfolio.setdefault("ai_decisions", [])
 
     portfolio["ai_decisions"].append({
         "time": datetime.now(timezone.utc).isoformat(),
         "model": MODEL,
+        "candle_time": candle_time,
         "decisions": decisions
     })
 
+    # Execute virtual trades.
     changed = execute_ai_decisions(
         portfolio,
         decisions,
-        market_data
+        market_data,
+        quotes
     )
 
+    # Persist portfolio state.
     save_portfolios(portfolios)
 
     print("-" * 60)
@@ -404,4 +479,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
