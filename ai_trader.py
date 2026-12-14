@@ -332,10 +332,7 @@ def execute_ai_decisions(portfolio, decisions, market_data):
 
 def main():
     print("AI TRADER - GROQ")
-    print(
-        "Time:",
-        datetime.now(timezone.utc).isoformat()
-    )
+    print("Time:", datetime.now(timezone.utc).isoformat())
     print("Model:", MODEL)
     print("-" * 60)
 
@@ -350,6 +347,25 @@ def main():
         "assets"
     )
 
+    # Check candle synchronization before requesting AI.
+    candle_times = {
+        item["candle_time"]
+        for item in market_data
+    }
+
+    if len(candle_times) != 1:
+        raise ValueError("Market candles are not synchronized")
+
+    candle_time = candle_times.pop()
+
+    # Skip the AI request if this candle was already processed.
+    if portfolio.get("last_processed_candle") == candle_time:
+        print("Candle already processed")
+        print("Groq request skipped")
+        print("AI analysis status: OK")
+        return
+
+    # Request AI analysis only for a new candle.
     response = ask_groq(market_data, portfolio)
 
     decisions = validate_decisions(
@@ -365,7 +381,6 @@ def main():
         print(f"Confidence: {decision['confidence']:.2f}")
         print(f"Reason: {decision['reason']}")
 
-    # Save the AI decision history.
     portfolio.setdefault("ai_decisions", [])
 
     portfolio["ai_decisions"].append({
@@ -380,12 +395,15 @@ def main():
         market_data
     )
 
-    # Persist the portfolio and AI decisions.
     save_portfolios(portfolios)
 
     print("-" * 60)
     print("AI analysis status: OK")
     print("Portfolio processed:", changed)
+
+
+if __name__ == "__main__":
+    main()
 
 
 if __name__ == "__main__":
