@@ -3,14 +3,29 @@ import math
 import os
 from datetime import datetime, timezone
 
-from groq import Groq, APIStatusError, APIConnectionError, APITimeoutError
+from groq import (
+    Groq,
+    APIStatusError,
+    APIConnectionError,
+    APITimeoutError
+)
 
 from strategy import ASSETS, analyze_asset
+from portfolio import load_portfolios, save_portfolios
+from trader import (
+    execute_buy,
+    execute_sell,
+    get_equity
+)
 
 
 MODEL = "openai/gpt-oss-120b"
+PORTFOLIO_NAME = "AI Trader"
 
 VALID_ACTIONS = {"BUY", "SELL", "HOLD"}
+
+MAX_BUY_CONFIDENCE_THRESHOLD = 0.65
+MAX_SELL_CONFIDENCE_THRESHOLD = 0.60
 
 
 def get_market_data():
@@ -25,14 +40,13 @@ def get_market_data():
             "momentum_24h": result["momentum_24h"],
             "ema_fast": result["ema_fast"],
             "ema_slow": result["ema_slow"],
-            "technical_signal": result["signal"],
             "candle_time": result["candle_time"]
         })
 
     return results
 
 
-def ask_groq(market_data):
+def ask_groq(market_data, portfolio):
     api_key = os.environ.get("GROQ_API_KEY")
 
     if not api_key:
@@ -45,24 +59,44 @@ def ask_groq(market_data):
     )
 
     system_prompt = (
-        "You are a cautious paper-trading market analyst. "
-        "Analyze only the supplied market data. "
-        "Do not invent news, prices, or indicators. "
-        "You manage a simulated portfolio with $100 initial capital. "
-        "Allowed actions: BUY, SELL, HOLD. "
-        "BUY means a potential long position. "
-        "SELL means closing an existing long position, not shorting. "
-        "Prefer HOLD when evidence is weak or contradictory. "
-        "Return exactly one decision per asset. "
-        "Each decision must contain symbol, action, confidence, reason. "
-        "Confidence must be a number between 0 and 1. "
-        "Return a JSON object with a decisions array. "
-        "Do not include Markdown formatting."
+        "You are an autonomous paper-trading analyst. "
+        "Your task is to evaluate market data and suggest "
+        "BUY, SELL or HOLD decisions for a simulated portfolio. "
+
+        "Use only the provided information. "
+        "Do not invent market news or indicators. "
+
+        "BUY means opening a long position. "
+        "SELL means closing an existing long position. "
+        "Never recommend short selling or leverage. "
+
+        "Consider momentum, EMA trends, current holdings "
+        "and available cash. "
+
+        "Prefer HOLD when evidence is insufficient. "
+
+        "Return exactly one decision for each asset. "
+        "Every decision must include symbol, action, "
+        "confidence and reason. "
+
+        "Confidence must be between 0 and 1. "
+        "It is a subjective assessment, not a probability. "
+
+        "Return valid JSON with a decisions array only."
     )
 
     user_prompt = {
-        "task": "Analyze market data and suggest paper-trading actions",
+        "task": "Evaluate paper-trading opportunities",
         "market_data": market_data,
+        "portfolio": {
+            "cash": portfolio["cash"],
+            "positions": portfolio["positions"]
+        },
+        "risk_limits": {
+            "max_new_position_percent": 25,
+            "leverage": False,
+            "short_selling": False
+        },
         "required_output": {
             "decisions": [
                 {
@@ -102,26 +136,17 @@ def ask_groq(market_data):
 
         try:
             error_data = error.response.json()
-
-            if not isinstance(error_data, dict):
-                error_data = {}
-
             details = error_data.get("error", {})
 
-            if not isinstance(details, dict):
-                details = {}
-
-            error_type = details.get("type", "unknown")
-            error_code = details.get("code", "unknown")
-
-            print(f"Groq error type: {error_type}")
-            print(f"Groq error code: {error_code}")
-
-            if error_code in {
-                "model_permission_blocked_org",
-                "model_permission_blocked_project"
-            }:
-                print("The selected model is blocked by permissions")
+            if isinstance(details, dict):
+                print(
+                    "Groq error type:",
+                    details.get("type", "unknown")
+                )
+                print(
+                    "Groq error code:",
+                    details.get("code", "unknown")
+                )
 
         except (ValueError, AttributeError):
             print("Groq returned a non-JSON error response")
@@ -130,7 +155,7 @@ def ask_groq(market_data):
             f"Groq API request failed: HTTP {error.status_code}"
         ) from None
 
-    except (APIConnectionError, APITimeoutError) as error:
+    except (APIConnectionError, APITimeoutError):
         raise RuntimeError(
             "Groq connection failed or timed out"
         ) from None
@@ -144,14 +169,10 @@ def ask_groq(market_data):
         raise ValueError("Groq returned empty content")
 
     try:
-        result = json.loads(content)
+        return json.loads(content)
 
     except json.JSONDecodeError:
-        raise ValueError(
-            "Groq returned invalid JSON"
-        ) from None
-
-    return result
+        raise ValueError("Groq returned invalid JSON") from None
 
 
 def validate_decisions(response, market_data):
@@ -217,6 +238,96 @@ def validate_decisions(response, market_data):
     return validated
 
 
+def execute_ai_decisions(portfolio, decisions, market_data):
+    timestamp = datetime.now(timezone.utc).isoformat()
+
+    prices = {
+        item["symbol"]: item["price"]
+        for item in market_data
+    }
+
+    # Prevent duplicate processing of the same market snapshot.
+    candle_times = {
+        item["candle_time"]
+        for item in market_data
+    }
+
+    if len(candle_times) != 1:
+        raise ValueError("Market candles are not synchronized")
+
+    candle_time = candle_times.pop()
+
+    if portfolio.get("last_processed_candle") == candle_time:
+        print("This candle has already been processed")
+        return False
+
+    equity_before = get_equity(portfolio, prices)
+
+    print("-" * 60)
+    print(f"Starting equity: ${equity_before:.2f}")
+
+    # Close existing positions first.
+    for decision in decisions:
+        symbol = decision["symbol"]
+
+        if (
+            decision["action"] == "SELL"
+            and decision["confidence"] >= MAX_SELL_CONFIDENCE_THRESHOLD
+            and symbol in portfolio["positions"]
+        ):
+            execute_sell(
+                portfolio,
+                symbol,
+                prices[symbol],
+                timestamp
+            )
+
+    # Select the strongest eligible BUY.
+    candidates = [
+        decision
+        for decision in decisions
+        if decision["action"] == "BUY"
+        and decision["confidence"] >= MAX_BUY_CONFIDENCE_THRESHOLD
+        and decision["symbol"] not in portfolio["positions"]
+    ]
+
+    candidates.sort(
+        key=lambda item: item["confidence"],
+        reverse=True
+    )
+
+    if candidates:
+        best = candidates[0]
+
+        current_equity = get_equity(portfolio, prices)
+
+        execute_buy(
+            portfolio,
+            best["symbol"],
+            prices[best["symbol"]],
+            timestamp,
+            current_equity
+        )
+    else:
+        print("No eligible BUY opportunities")
+
+    portfolio["last_processed_candle"] = candle_time
+
+    equity_after = get_equity(portfolio, prices)
+
+    profit = equity_after - 100.0
+    profit_percent = profit / 100.0 * 100
+
+    print("-" * 60)
+    print(f"Cash: ${portfolio['cash']:.2f}")
+    print(f"Equity: ${equity_after:.2f}")
+    print(f"Total P/L: ${profit:+.2f}")
+    print(f"Return: {profit_percent:+.2f}%")
+    print(f"Open positions: {len(portfolio['positions'])}")
+
+    return True
+
+
 def main():
     print("AI TRADER - GROQ")
     print(
@@ -226,6 +337,9 @@ def main():
     print("Model:", MODEL)
     print("-" * 60)
 
+    portfolios = load_portfolios()
+    portfolio = portfolios[PORTFOLIO_NAME]
+
     market_data = get_market_data()
 
     print(
@@ -234,7 +348,7 @@ def main():
         "assets"
     )
 
-    response = ask_groq(market_data)
+    response = ask_groq(market_data, portfolio)
 
     decisions = validate_decisions(
         response,
@@ -249,8 +363,27 @@ def main():
         print(f"Confidence: {decision['confidence']:.2f}")
         print(f"Reason: {decision['reason']}")
 
-    print("\nAI analysis status: OK")
-    print("Paper trades executed: 0")
+    # Save the AI decision history.
+    portfolio.setdefault("ai_decisions", [])
+
+    portfolio["ai_decisions"].append({
+        "time": datetime.now(timezone.utc).isoformat(),
+        "model": MODEL,
+        "decisions": decisions
+    })
+
+    changed = execute_ai_decisions(
+        portfolio,
+        decisions,
+        market_data
+    )
+
+    # Persist the portfolio and AI decisions.
+    save_portfolios(portfolios)
+
+    print("-" * 60)
+    print("AI analysis status: OK")
+    print("Portfolio processed:", changed)
 
 
 if __name__ == "__main__":
