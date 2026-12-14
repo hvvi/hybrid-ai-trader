@@ -32,6 +32,9 @@ jobs:
       - name: Test virtual trading
         run: python test_trader.py
 
+      - name: Test risk management
+        run: python test_risk.py
+
       - name: Check Python
         run: python --version
 
