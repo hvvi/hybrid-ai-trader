@@ -28,6 +28,30 @@
             "reason": "Momentum is slightly negative and fast EMA (57.44) is just under slow EMA (57.52), indicating no clear upside; given no current holdings, the safe action is to hold."
           }
         ]
+      },
+      {
+        "time": "2026-12-14T17:30:58.474694+00:00",
+        "model": "openai/gpt-oss-120b",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "HOLD",
+            "confidence": 0.8,
+            "reason": "Price far exceeds the $25 max allocation and momentum is negative; no existing position to close."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.8,
+            "reason": "Price exceeds the $25 max allocation and momentum is negative; cannot open a new position."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "HOLD",
+            "confidence": 0.8,
+            "reason": "Price exceeds the $25 max allocation despite modest negative momentum; no viable entry."
+          }
+        ]
       }
     ],
     "last_processed_candle": "2026-12-14T16:00:00+00:00"
