@@ -69,6 +69,8 @@ def ask_groq(market_data, portfolio):
         "BUY means opening a long position. "
         "SELL means closing an existing long position. "
         "Never recommend short selling or leverage. "
+        "Fractional trading is allowed for all assets. "
+        "The $25 position limit is in USD, not whole units; never reject BUY based on unit price. "
 
         "Consider momentum, EMA trends, current holdings "
         "and available cash. "
