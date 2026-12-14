@@ -96,7 +96,11 @@ def execute_buy(
         max_position_value,
         portfolio["cash"] / (1 + FEE_RATE)
     )
-
+    if prices is not None:
+        trade_value = min(
+            trade_value,
+            available_exposure
+        )
     if trade_value < MIN_TRADE_USD:
         print(f"{symbol}: Insufficient cash or exposure limit")
         return False
