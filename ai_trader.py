@@ -15,7 +15,7 @@ from strategy import ASSETS, analyze_asset
 from market_data import get_quote
 from portfolio import load_portfolios, save_portfolios
 
-from trader import (
+from execution import (
     execute_buy,
     execute_sell,
     get_equity,
