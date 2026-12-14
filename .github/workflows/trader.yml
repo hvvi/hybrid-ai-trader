@@ -26,6 +26,9 @@ jobs:
       - name: Fetch market data
         run: python3 market_data.py
 
+      - name: Analyze market strategy
+        run: python3 strategy.py
+
       - name: Initialize portfolios
         run: python3 portfolio.py
 
