@@ -52,6 +52,30 @@
             "reason": "Price exceeds the $25 max allocation despite modest negative momentum; no viable entry."
           }
         ]
+      },
+      {
+        "time": "2026-12-14T17:34:58.317436+00:00",
+        "model": "openai/gpt-oss-120b",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "HOLD",
+            "confidence": 0.6,
+            "reason": "Negative 24h momentum and fast EMA below slow EMA indicate a downtrend; no existing position and risk limit prevents opening a new buy."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.6,
+            "reason": "Negative momentum and fast EMA below slow EMA suggest bearish pressure; better to wait for clearer upside."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "HOLD",
+            "confidence": 0.55,
+            "reason": "Slight negative momentum and fast EMA just below slow EMA provide insufficient bullish signal to justify a new position."
+          }
+        ]
       }
     ],
     "last_processed_candle": "2026-12-14T16:00:00+00:00"
