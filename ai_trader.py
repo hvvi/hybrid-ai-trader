@@ -99,10 +99,36 @@ def ask_groq(market_data):
         with urlopen(request, timeout=60) as response:
             result = json.load(response)
 
-    except HTTPError as error:
-        # Do not print authentication headers or API keys.
+        except HTTPError as error:
+        try:
+            error_data = json.loads(
+                error.read().decode("utf-8")
+            )
+
+            details = error_data.get("error", {})
+
+            error_type = details.get("type", "unknown")
+            error_code = details.get("code", "unknown")
+            error_message = details.get("message", "No details")
+
+        except (ValueError, UnicodeDecodeError, AttributeError):
+            error_type = "unknown"
+            error_code = "unknown"
+            error_message = "Unable to parse API error"
+
+        # Avoid exposing credentials or arbitrary response text.
+        print(f"Groq HTTP status: {error.code}")
+        print(f"Groq error type: {error_type}")
+        print(f"Groq error code: {error_code}")
+
+        if error_code in {
+            "model_permission_blocked_org",
+            "model_permission_blocked_project"
+        }:
+            print("The selected model is blocked by permissions")
+
         raise RuntimeError(
-            f"Groq API HTTP error: {error.code}"
+            f"Groq API request failed: HTTP {error.code}"
         ) from error
 
     except URLError as error:
