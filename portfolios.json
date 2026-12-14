@@ -1,0 +1,14 @@
+{
+  "AI Trader": {
+    "cash": 100.0,
+    "positions": {},
+    "trades": [],
+    "created_at": "2026-12-14T15:32:06.705725+00:00"
+  },
+  "Algorithmic Trader": {
+    "cash": 100.0,
+    "positions": {},
+    "trades": [],
+    "created_at": "2026-12-14T15:32:06.705756+00:00"
+  }
+}
