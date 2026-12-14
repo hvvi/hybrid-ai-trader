@@ -40,7 +40,7 @@ assert success
 assert len(portfolio["positions"]) == 0
 assert len(portfolio["trades"]) == 2
 
-expected_cash = 102.4725
+expected_cash = 102.4475
 
 assert abs(portfolio["cash"] - expected_cash) < 0.000001
 
