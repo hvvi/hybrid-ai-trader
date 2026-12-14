@@ -32,6 +32,9 @@ jobs:
       - name: Initialize portfolios
         run: python3 portfolio.py
 
+      - name: Execute virtual trading
+        run: python3 trader.py
+
       - name: Save portfolio state
         run: |
           git config user.name "github-actions[bot]"
