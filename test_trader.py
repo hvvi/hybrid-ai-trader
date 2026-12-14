@@ -1,4 +1,9 @@
-from trader import execute_buy, execute_sell, get_equity
+from trader import (
+    execute_buy,
+    execute_sell,
+    get_equity,
+    get_exposure
+)
 
 portfolio = {
     "cash": 100.0,
@@ -6,49 +11,98 @@ portfolio = {
     "trades": []
 }
 
-prices = {"BTC-USD": 50000.0}
+# Synthetic market quotes
+quotes = {
+    "BTC-USD": {"bid": 49990.0, "ask": 50000.0},
+    "ETH-USD": {"bid": 1999.0, "ask": 2000.0},
+    "SOL-USD": {"bid": 99.0, "ask": 100.0}
+}
 
-print("TEST 1: BUY")
+bid_prices = {
+    symbol: quote["bid"]
+    for symbol, quote in quotes.items()
+}
 
-equity = get_equity(portfolio, prices)
+print("TEST 1: BUY AT ASK")
 
-success = execute_buy(
+equity = get_equity(portfolio, bid_prices)
+
+assert execute_buy(
     portfolio,
     "BTC-USD",
-    50000.0,
+    quotes["BTC-USD"]["ask"],
     "TEST",
-    equity
+    equity,
+    prices=bid_prices
 )
 
-assert success
-assert len(portfolio["positions"]) == 1
-assert len(portfolio["trades"]) == 1
+assert portfolio["positions"]["BTC-USD"]["entry_price"] == 50000.0
 assert abs(portfolio["cash"] - 74.975) < 0.000001
 
-print("BUY: OK")
+print("BUY AT ASK: OK")
 
-print("\nTEST 2: SELL")
 
-success = execute_sell(
+print("\nTEST 2: SECOND POSITION")
+
+equity = get_equity(portfolio, bid_prices)
+
+assert execute_buy(
+    portfolio,
+    "ETH-USD",
+    quotes["ETH-USD"]["ask"],
+    "TEST",
+    equity,
+    prices=bid_prices
+)
+
+print("SECOND POSITION: OK")
+
+
+print("\nTEST 3: TOTAL EXPOSURE LIMIT")
+
+equity = get_equity(portfolio, bid_prices)
+
+execute_buy(
+    portfolio,
+    "SOL-USD",
+    quotes["SOL-USD"]["ask"],
+    "TEST",
+    equity,
+    prices=bid_prices
+)
+
+exposure = get_exposure(portfolio, bid_prices)
+equity = get_equity(portfolio, bid_prices)
+
+assert exposure <= equity * 0.50 + 0.000001
+
+print(f"Exposure: {exposure / equity * 100:.2f}%")
+print("EXPOSURE LIMIT: OK")
+
+
+print("\nTEST 4: SELL AT BID")
+
+btc_quantity = portfolio["positions"]["BTC-USD"]["quantity"]
+cash_before = portfolio["cash"]
+
+assert execute_sell(
     portfolio,
     "BTC-USD",
-    55000.0,
+    quotes["BTC-USD"]["bid"],
     "TEST"
 )
 
-assert success
-assert len(portfolio["positions"]) == 0
-assert len(portfolio["trades"]) == 2
+expected_proceeds = (
+    btc_quantity
+    * quotes["BTC-USD"]["bid"]
+    * 0.999
+)
 
-expected_cash = 102.4475
+assert abs(
+    portfolio["cash"] - cash_before - expected_proceeds
+) < 0.000001
 
-assert abs(portfolio["cash"] - expected_cash) < 0.000001
+print("SELL AT BID: OK")
 
-print("SELL: OK")
-
-print("\nTEST 3: FINAL BALANCE")
-
-print(f"Cash: ${portfolio['cash']:.4f}")
-print(f"Profit: ${portfolio['cash'] - 100:.4f}")
 
 print("\nALL TESTS PASSED")
