@@ -99,7 +99,7 @@ def ask_groq(market_data):
         with urlopen(request, timeout=60) as response:
             result = json.load(response)
 
-        except HTTPError as error:
+    except HTTPError as error:
         try:
             error_data = json.loads(
                 error.read().decode("utf-8")
@@ -107,16 +107,16 @@ def ask_groq(market_data):
 
             details = error_data.get("error", {})
 
+            if not isinstance(details, dict):
+                details = {}
+
             error_type = details.get("type", "unknown")
             error_code = details.get("code", "unknown")
-            error_message = details.get("message", "No details")
 
         except (ValueError, UnicodeDecodeError, AttributeError):
             error_type = "unknown"
             error_code = "unknown"
-            error_message = "Unable to parse API error"
 
-        # Avoid exposing credentials or arbitrary response text.
         print(f"Groq HTTP status: {error.code}")
         print(f"Groq error type: {error_type}")
         print(f"Groq error code: {error_code}")
