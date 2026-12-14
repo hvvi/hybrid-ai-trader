@@ -77,8 +77,9 @@ def execute_buy(
 
         # Account for fees and spread when limiting exposure.
         denominator = (
-            bid_ask_ratio * (1 - MAX_TOTAL_EXPOSURE)
-            + MAX_TOTAL_EXPOSURE * FEE_RATE
+            bid_ask_ratio
+            + MAX_TOTAL_EXPOSURE
+            * (1 - bid_ask_ratio + FEE_RATE)
         )
 
         available_exposure = max(
