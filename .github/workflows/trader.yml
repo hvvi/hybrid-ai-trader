@@ -35,6 +35,11 @@ jobs:
       - name: Execute virtual trading
         run: python3 trader.py
 
+      - name: Analyze market with AI
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python3 ai_trader.py
+
       - name: Save portfolio state
         run: |
           git config user.name "github-actions[bot]"
