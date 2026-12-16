@@ -176,9 +176,34 @@
             "reason": "Momentum is down and fast EMA (55.3184) is slightly under the slow EMA (55.492), indicating a weak downtrend; with cash constraints and no holdings, hold."
           }
         ]
+      },
+      {
+        "time": "2026-12-16T22:15:16.208426+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-16T21:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "HOLD",
+            "confidence": 0.6,
+            "reason": "Negative 24h momentum and fast EMA below slow EMA indicate a downtrend; no existing position to close."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.6,
+            "reason": "Negative momentum and EMA fast below slow suggest bearish pressure; avoid opening a new position."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "HOLD",
+            "confidence": 0.6,
+            "reason": "Downward momentum and fast EMA under slow EMA point to further decline; hold off buying."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-16T13:00:00+00:00",
+    "last_processed_candle": "2026-12-16T21:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -194,6 +219,10 @@
       },
       {
         "time": "2026-12-16T14:13:50.377284+00:00",
+        "equity": 100.0
+      },
+      {
+        "time": "2026-12-16T22:15:16.466147+00:00",
         "equity": 100.0
       }
     ]
@@ -203,7 +232,7 @@
     "positions": {},
     "trades": [],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-16T13:00:00+00:00",
+    "last_processed_candle": "2026-12-16T21:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -219,6 +248,10 @@
       },
       {
         "time": "2026-12-16T14:13:50.377284+00:00",
+        "equity": 100.0
+      },
+      {
+        "time": "2026-12-16T22:15:16.466147+00:00",
         "equity": 100.0
       }
     ]
