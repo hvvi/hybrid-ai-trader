@@ -201,9 +201,34 @@
             "reason": "Downward momentum and fast EMA under slow EMA point to further decline; hold off buying."
           }
         ]
+      },
+      {
+        "time": "2026-12-17T02:34:52.575995+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-17T01:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "BUY",
+            "confidence": 0.6,
+            "reason": "Strong 24h momentum (0.95) and price above both EMAs indicate bullish bias; position size respects the $25 limit."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.45,
+            "reason": "Low momentum (0.2) and fast EMA below slow EMA suggest weak bullish signal; better to wait."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "HOLD",
+            "confidence": 0.4,
+            "reason": "Negative momentum and fast EMA below slow EMA despite price above EMAs; insufficient bullish evidence."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-16T21:00:00+00:00",
+    "last_processed_candle": "2026-12-17T01:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -223,6 +248,10 @@
       },
       {
         "time": "2026-12-16T22:15:16.466147+00:00",
+        "equity": 100.0
+      },
+      {
+        "time": "2026-12-17T02:34:52.815319+00:00",
         "equity": 100.0
       }
     ]
@@ -232,7 +261,7 @@
     "positions": {},
     "trades": [],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-16T21:00:00+00:00",
+    "last_processed_candle": "2026-12-17T01:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -252,6 +281,10 @@
       },
       {
         "time": "2026-12-16T22:15:16.466147+00:00",
+        "equity": 100.0
+      },
+      {
+        "time": "2026-12-17T02:34:52.815319+00:00",
         "equity": 100.0
       }
     ]
