@@ -1,8 +1,25 @@
 {
   "AI Trader": {
-    "cash": 100.0,
-    "positions": {},
-    "trades": [],
+    "cash": 74.975,
+    "positions": {
+      "BTC-USD": {
+        "quantity": 0.0005545590745163247,
+        "entry_price": 45080.86,
+        "entry_fee": 0.025,
+        "opened_at": "2026-12-17T08:53:00.831415+00:00"
+      }
+    },
+    "trades": [
+      {
+        "time": "2026-12-17T08:53:00.831415+00:00",
+        "symbol": "BTC-USD",
+        "side": "BUY",
+        "price": 45080.86,
+        "quantity": 0.0005545590745163247,
+        "value": 25.0,
+        "fee": 0.025
+      }
+    ],
     "created_at": "2026-12-14T15:32:06.705725+00:00",
     "ai_decisions": [
       {
@@ -226,9 +243,34 @@
             "reason": "Negative momentum and fast EMA below slow EMA despite price above EMAs; insufficient bullish evidence."
           }
         ]
+      },
+      {
+        "time": "2026-12-17T08:53:00.831400+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-17T07:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "BUY",
+            "confidence": 0.75,
+            "reason": "Strong 24h momentum (1.48) and fast EMA above slow EMA indicate a clear bullish trend; buying up to the $25 position limit is justified."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "BUY",
+            "confidence": 0.6,
+            "reason": "Positive momentum (0.86) and fast EMA above slow EMA suggest a modest uptrend; buying up to the remaining $25 allocation fits risk limits."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "HOLD",
+            "confidence": 0.45,
+            "reason": "Momentum is weaker (0.7) and EMA crossover is only slight; with cash already allocated to BTC and ETH the total exposure limit is reached, so holding is prudent."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-17T01:00:00+00:00",
+    "last_processed_candle": "2026-12-17T07:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -253,15 +295,36 @@
       {
         "time": "2026-12-17T02:34:52.815319+00:00",
         "equity": 100.0
+      },
+      {
+        "time": "2026-12-17T08:53:01.009871+00:00",
+        "equity": 99.97515
       }
     ]
   },
   "Algorithmic Trader": {
-    "cash": 100.0,
-    "positions": {},
-    "trades": [],
+    "cash": 74.975,
+    "positions": {
+      "BTC-USD": {
+        "quantity": 0.0005545590745163247,
+        "entry_price": 45080.86,
+        "entry_fee": 0.025,
+        "opened_at": "2026-12-17T08:52:57.862555+00:00"
+      }
+    },
+    "trades": [
+      {
+        "time": "2026-12-17T08:52:57.862555+00:00",
+        "symbol": "BTC-USD",
+        "side": "BUY",
+        "price": 45080.86,
+        "quantity": 0.0005545590745163247,
+        "value": 25.0,
+        "fee": 0.025
+      }
+    ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-17T01:00:00+00:00",
+    "last_processed_candle": "2026-12-17T07:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -286,6 +349,10 @@
       {
         "time": "2026-12-17T02:34:52.815319+00:00",
         "equity": 100.0
+      },
+      {
+        "time": "2026-12-17T08:53:01.009871+00:00",
+        "equity": 99.97515
       }
     ]
   }
