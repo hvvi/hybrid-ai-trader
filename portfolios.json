@@ -1,12 +1,18 @@
 {
   "AI Trader": {
-    "cash": 74.99760086568446,
+    "cash": 50.34303254983449,
     "positions": {
       "ETH-USD": {
         "quantity": 0.01648167144009751,
         "entry_price": 1516.7,
         "entry_fee": 0.024997751073195896,
         "opened_at": "2026-12-18T23:45:19.513962+00:00"
+      },
+      "SOL-USD": {
+        "quantity": 0.4081859194145259,
+        "entry_price": 60.34,
+        "entry_fee": 0.024629938377472495,
+        "opened_at": "2026-12-19T21:58:50.798869+00:00"
       }
     },
     "trades": [
@@ -113,6 +119,15 @@
         "value": 24.64814886997823,
         "fee": 0.02464814886997823,
         "profit": 0.029345397169979748
+      },
+      {
+        "time": "2026-12-19T21:58:50.798869+00:00",
+        "symbol": "SOL-USD",
+        "side": "BUY",
+        "price": 60.34,
+        "quantity": 0.4081859194145259,
+        "value": 24.629938377472495,
+        "fee": 0.024629938377472495
       }
     ],
     "created_at": "2026-12-14T15:32:06.705725+00:00",
@@ -588,9 +603,34 @@
             "reason": "Momentum and EMA suggest continued upside, but total exposure slightly exceeds the 50% risk cap. Selling a tiny fraction (~0.0018 SOL ≈ $0.11) brings exposure back within limits while preserving most of the bullish position."
           }
         ]
+      },
+      {
+        "time": "2026-12-19T21:58:50.798856+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-19T20:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "HOLD",
+            "confidence": 0.55,
+            "reason": "Fast EMA (46986) is above slow EMA (46650) and 24h momentum is positive, but price is high relative to cash and buying would consume most of the allowed exposure; evidence is modest."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.8,
+            "reason": "Existing long is already profitable (price 1548.59 > entry 1516.7) and EMA hierarchy remains bullish; adding more would breach the 25% position cap, so best to keep the position."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "BUY",
+            "confidence": 0.7,
+            "reason": "Strong 24h momentum (3.91%) and fast EMA (59.93) above slow EMA (59.30) indicate bullishness; buying up to the remaining $24.7 exposure stays within total exposure limits."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-19T16:00:00+00:00",
+    "last_processed_candle": "2026-12-19T20:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -663,6 +703,10 @@
       {
         "time": "2026-12-19T18:55:48.487882+00:00",
         "equity": 100.41547
+      },
+      {
+        "time": "2026-12-19T21:58:50.970017+00:00",
+        "equity": 100.686395
       }
     ]
   },
@@ -722,7 +766,7 @@
       }
     ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-19T16:00:00+00:00",
+    "last_processed_candle": "2026-12-19T20:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -795,6 +839,10 @@
       {
         "time": "2026-12-19T18:55:48.487882+00:00",
         "equity": 101.218644
+      },
+      {
+        "time": "2026-12-19T21:58:50.970017+00:00",
+        "equity": 101.820376
       }
     ]
   }
