@@ -1,7 +1,14 @@
 {
   "AI Trader": {
-    "cash": 99.92745586887517,
-    "positions": {},
+    "cash": 74.92061003768916,
+    "positions": {
+      "ETH-USD": {
+        "quantity": 0.016111510658870856,
+        "entry_price": 1550.56,
+        "entry_fee": 0.024981863967218795,
+        "opened_at": "2026-12-20T20:36:31.362518+00:00"
+      }
+    },
     "trades": [
       {
         "time": "2026-12-17T08:53:00.831415+00:00",
@@ -154,6 +161,15 @@
         "value": 24.90767775130768,
         "fee": 0.024907677751307682,
         "profit": -0.2975421077600693
+      },
+      {
+        "time": "2026-12-20T20:36:31.362518+00:00",
+        "symbol": "ETH-USD",
+        "side": "BUY",
+        "price": 1550.56,
+        "quantity": 0.016111510658870856,
+        "value": 24.981863967218793,
+        "fee": 0.024981863967218795
       }
     ],
     "created_at": "2026-12-14T15:32:06.705725+00:00",
@@ -754,9 +770,34 @@
             "reason": "Price above both EMAs and fast EMA above slow EMA show bullish alignment; momentum only slightly negative, fits within $25 position limit."
           }
         ]
+      },
+      {
+        "time": "2026-12-20T20:36:31.362504+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-20T19:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "HOLD",
+            "confidence": 0.4,
+            "reason": "Negative 24h momentum despite price above fast EMA; EMA fast > slow but signal is weak, so no position taken."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "BUY",
+            "confidence": 0.7,
+            "reason": "Positive momentum, price above fast EMA (1547.72) and fast EMA above slow EMA; bullish trend and within the $24.98 per‑asset limit."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "BUY",
+            "confidence": 0.7,
+            "reason": "Positive momentum, price above fast EMA (60.095) and fast EMA above slow EMA; bullish setup and fits remaining exposure limit."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-20T16:00:00+00:00",
+    "last_processed_candle": "2026-12-20T19:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -849,6 +890,10 @@
       {
         "time": "2026-12-20T17:10:22.213074+00:00",
         "equity": 99.927456
+      },
+      {
+        "time": "2026-12-20T20:36:31.545788+00:00",
+        "equity": 99.900863
       }
     ]
   },
@@ -912,7 +957,7 @@
       }
     ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-20T16:00:00+00:00",
+    "last_processed_candle": "2026-12-20T19:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -1005,6 +1050,10 @@
       {
         "time": "2026-12-20T17:10:22.213074+00:00",
         "equity": 101.462573
+      },
+      {
+        "time": "2026-12-20T20:36:31.545788+00:00",
+        "equity": 101.539371
       }
     ]
   }
