@@ -1,14 +1,7 @@
 {
   "AI Trader": {
-    "cash": 75.0446857953188,
-    "positions": {
-      "BTC-USD": {
-        "quantity": 0.0005357158043650108,
-        "entry_price": 46956.16,
-        "entry_fee": 0.025155157024292146,
-        "opened_at": "2026-12-20T00:52:45.986607+00:00"
-      }
-    },
+    "cash": 99.92745586887517,
+    "positions": {},
     "trades": [
       {
         "time": "2026-12-17T08:53:00.831415+00:00",
@@ -151,6 +144,16 @@
         "value": 24.180933866116515,
         "fee": 0.024180933866116517,
         "profit": -0.4978153835995691
+      },
+      {
+        "time": "2026-12-20T11:56:54.235862+00:00",
+        "symbol": "BTC-USD",
+        "side": "SELL",
+        "price": 46494.2,
+        "quantity": 0.0005357158043650108,
+        "value": 24.90767775130768,
+        "fee": 0.024907677751307682,
+        "profit": -0.2975421077600693
       }
     ],
     "created_at": "2026-12-14T15:32:06.705725+00:00",
@@ -701,9 +704,34 @@
             "reason": "24h momentum is negative and price is below both EMAs despite a bullish EMA crossover; the position is near the per‑asset limit, so closing it reduces exposure to a weakening trend."
           }
         ]
+      },
+      {
+        "time": "2026-12-20T11:56:54.235841+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-20T10:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "SELL",
+            "confidence": 0.62,
+            "reason": "Negative 24h momentum and EMA fast below EMA slow show a downtrend; price is below entry and the position already hits the per‑asset limit, so selling reduces loss and frees capacity."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.38,
+            "reason": "Momentum is negative and EMA fast is only marginally above EMA slow, giving mixed signals with no existing position; better to wait for clearer direction."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "BUY",
+            "confidence": 0.57,
+            "reason": "EMA fast is above EMA slow indicating a short‑term uptrend despite modest negative momentum; buying up to the $25 position limit stays within total exposure limits and captures potential upside."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-20T04:00:00+00:00",
+    "last_processed_candle": "2026-12-20T10:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -788,6 +816,10 @@
       {
         "time": "2026-12-20T05:55:48.976060+00:00",
         "equity": 99.905446
+      },
+      {
+        "time": "2026-12-20T11:56:54.394999+00:00",
+        "equity": 99.927456
       }
     ]
   },
@@ -847,7 +879,7 @@
       }
     ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-20T04:00:00+00:00",
+    "last_processed_candle": "2026-12-20T10:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -932,6 +964,10 @@
       {
         "time": "2026-12-20T05:55:48.976060+00:00",
         "equity": 101.127882
+      },
+      {
+        "time": "2026-12-20T11:56:54.394999+00:00",
+        "equity": 101.486208
       }
     ]
   }
