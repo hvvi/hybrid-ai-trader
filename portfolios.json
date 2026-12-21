@@ -848,9 +848,34 @@
             "reason": "Slightly negative momentum and fast EMA under slow EMA point to a downtrend, so hold."
           }
         ]
+      },
+      {
+        "time": "2026-12-21T11:46:11.192180+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-21T10:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "HOLD",
+            "confidence": 0.6,
+            "reason": "24h momentum is -2.76% and the fast EMA (45666) is below the slow EMA (45992), indicating a bearish trend; with no existing position, the safest action is to hold."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.6,
+            "reason": "24h momentum is -3.57% and the fast EMA (1509.7) is below the slow EMA (1522.0), showing downward pressure; without a position, holding is appropriate."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "HOLD",
+            "confidence": 0.6,
+            "reason": "24h momentum is -3.05% and the fast EMA (58.72) is below the slow EMA (59.11), suggesting a continued decline; therefore hold."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-21T03:00:00+00:00",
+    "last_processed_candle": "2026-12-21T10:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -955,19 +980,16 @@
       {
         "time": "2026-12-21T04:05:51.067411+00:00",
         "equity": 99.687245
+      },
+      {
+        "time": "2026-12-21T11:46:11.377167+00:00",
+        "equity": 99.687245
       }
     ]
   },
   "Algorithmic Trader": {
-    "cash": 77.14591769251417,
-    "positions": {
-      "SOL-USD": {
-        "quantity": 0.4041997295124494,
-        "entry_price": 59.41,
-        "entry_fee": 0.02401350593033462,
-        "opened_at": "2026-12-19T02:45:08.016717+00:00"
-      }
-    },
+    "cash": 100.50952704575491,
+    "positions": {},
     "trades": [
       {
         "time": "2026-12-17T08:52:57.862555+00:00",
@@ -1015,10 +1037,20 @@
         "value": 26.405053901018906,
         "fee": 0.026405053901018907,
         "profit": 1.42067957490816
+      },
+      {
+        "time": "2026-12-21T11:46:08.881746+00:00",
+        "symbol": "SOL-USD",
+        "side": "SELL",
+        "price": 57.86,
+        "quantity": 0.4041997295124494,
+        "value": 23.386996349590323,
+        "fee": 0.023386996349590322,
+        "profit": -0.6739100830242215
       }
     ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-21T03:00:00+00:00",
+    "last_processed_candle": "2026-12-21T10:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -1123,6 +1155,10 @@
       {
         "time": "2026-12-21T04:05:51.067411+00:00",
         "equity": 100.957324
+      },
+      {
+        "time": "2026-12-21T11:46:11.377167+00:00",
+        "equity": 100.509527
       }
     ]
   }
