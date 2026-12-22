@@ -898,9 +898,34 @@
             "reason": "Momentum at -5.18% and fast EMA (57.71) below slow EMA (58.29) show bearish pressure; given cash constraints and no current holdings, holding is prudent."
           }
         ]
+      },
+      {
+        "time": "2026-12-22T02:23:18.821854+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-22T01:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "HOLD",
+            "confidence": 0.78,
+            "reason": "24h momentum is -2.23% and fast EMA (45011) is below slow EMA (45283), indicating a downtrend; no position held and risk limits allow only a small exposure, so hold."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.77,
+            "reason": "24h momentum is -2.09% and fast EMA (1483.7) is below slow EMA (1494.1), showing bearish pressure; with no existing position and limited cash, the prudent choice is to hold."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "HOLD",
+            "confidence": 0.76,
+            "reason": "24h momentum is -2.51% and fast EMA (57.68) is below slow EMA (58.05), signaling a downtrend; given no position and the $25 max exposure limit, hold is appropriate."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-21T19:00:00+00:00",
+    "last_processed_candle": "2026-12-22T01:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -1013,6 +1038,10 @@
       {
         "time": "2026-12-21T20:28:46.036574+00:00",
         "equity": 99.687245
+      },
+      {
+        "time": "2026-12-22T02:23:19.004451+00:00",
+        "equity": 99.687245
       }
     ]
   },
@@ -1079,7 +1108,7 @@
       }
     ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-21T19:00:00+00:00",
+    "last_processed_candle": "2026-12-22T01:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -1191,6 +1220,10 @@
       },
       {
         "time": "2026-12-21T20:28:46.036574+00:00",
+        "equity": 100.509527
+      },
+      {
+        "time": "2026-12-22T02:23:19.004451+00:00",
         "equity": 100.509527
       }
     ]
