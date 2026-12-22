@@ -1,7 +1,14 @@
 {
   "AI Trader": {
-    "cash": 99.68724452300887,
-    "positions": {},
+    "cash": 74.7405115811259,
+    "positions": {
+      "BTC-USD": {
+        "quantity": 0.0005197644447465523,
+        "entry_price": 47948.28,
+        "entry_fee": 0.02492181113075222,
+        "opened_at": "2026-12-22T21:57:02.635664+00:00"
+      }
+    },
     "trades": [
       {
         "time": "2026-12-17T08:53:00.831415+00:00",
@@ -173,6 +180,15 @@
         "value": 24.79142591123094,
         "fee": 0.024791425911230944,
         "profit": -0.2402113458663031
+      },
+      {
+        "time": "2026-12-22T21:57:02.635664+00:00",
+        "symbol": "BTC-USD",
+        "side": "BUY",
+        "price": 47948.28,
+        "quantity": 0.0005197644447465523,
+        "value": 24.921811130752218,
+        "fee": 0.02492181113075222
       }
     ],
     "created_at": "2026-12-14T15:32:06.705725+00:00",
@@ -973,9 +989,34 @@
             "reason": "Momentum is negative, price sits below the fast EMA (57.4128) and the fast EMA remains under the slow EMA (57.5939), suggesting downward pressure; no entry signal."
           }
         ]
+      },
+      {
+        "time": "2026-12-22T21:57:02.635650+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-22T20:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "BUY",
+            "confidence": 0.85,
+            "reason": "Price is above both fast and slow EMAs and momentum is +5.29%, indicating strong upward trend. Position size fits within the 25% per‑asset limit and total exposure limit."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.55,
+            "reason": "Price is above EMAs but fast EMA is slightly below slow EMA, suggesting weakening momentum despite a +3.68% 24h gain. Better to wait for clearer signal."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "BUY",
+            "confidence": 0.78,
+            "reason": "Price exceeds both EMAs, fast EMA is above slow EMA, and momentum is +5.07%, showing solid bullish momentum. Position size respects per‑asset and total exposure limits."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-22T16:00:00+00:00",
+    "last_processed_candle": "2026-12-22T20:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -1100,12 +1141,23 @@
       {
         "time": "2026-12-22T17:06:41.160086+00:00",
         "equity": 99.687245
+      },
+      {
+        "time": "2026-12-22T21:57:02.827666+00:00",
+        "equity": 99.664412
       }
     ]
   },
   "Algorithmic Trader": {
-    "cash": 100.50952704575491,
-    "positions": {},
+    "cash": 75.35701790255474,
+    "positions": {
+      "BTC-USD": {
+        "quantity": 0.0005240517858292044,
+        "entry_price": 47948.28,
+        "entry_fee": 0.02512738176143873,
+        "opened_at": "2026-12-22T21:57:00.433630+00:00"
+      }
+    },
     "trades": [
       {
         "time": "2026-12-17T08:52:57.862555+00:00",
@@ -1163,10 +1215,19 @@
         "value": 23.386996349590323,
         "fee": 0.023386996349590322,
         "profit": -0.6739100830242215
+      },
+      {
+        "time": "2026-12-22T21:57:00.433630+00:00",
+        "symbol": "BTC-USD",
+        "side": "BUY",
+        "price": 47948.28,
+        "quantity": 0.0005240517858292044,
+        "value": 25.127381761438727,
+        "fee": 0.02512738176143873
       }
     ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-22T16:00:00+00:00",
+    "last_processed_candle": "2026-12-22T20:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -1291,6 +1352,10 @@
       {
         "time": "2026-12-22T17:06:41.160086+00:00",
         "equity": 100.509527
+      },
+      {
+        "time": "2026-12-22T21:57:02.827666+00:00",
+        "equity": 100.486506
       }
     ]
   }
