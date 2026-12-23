@@ -1,12 +1,18 @@
 {
   "AI Trader": {
-    "cash": 74.7405115811259,
+    "cash": 49.9500900019091,
     "positions": {
       "BTC-USD": {
         "quantity": 0.0005197644447465523,
         "entry_price": 47948.28,
         "entry_fee": 0.02492181113075222,
         "opened_at": "2026-12-22T21:57:02.635664+00:00"
+      },
+      "ETH-USD": {
+        "quantity": 0.016428295803179768,
+        "entry_price": 1507.5,
+        "entry_fee": 0.0247656559232935,
+        "opened_at": "2026-12-23T02:06:58.168829+00:00"
       }
     },
     "trades": [
@@ -189,6 +195,15 @@
         "quantity": 0.0005197644447465523,
         "value": 24.921811130752218,
         "fee": 0.02492181113075222
+      },
+      {
+        "time": "2026-12-23T02:06:58.168829+00:00",
+        "symbol": "ETH-USD",
+        "side": "BUY",
+        "price": 1507.5,
+        "quantity": 0.016428295803179768,
+        "value": 24.7656559232935,
+        "fee": 0.0247656559232935
       }
     ],
     "created_at": "2026-12-14T15:32:06.705725+00:00",
@@ -1014,9 +1029,34 @@
             "reason": "Price exceeds both EMAs, fast EMA is above slow EMA, and momentum is +5.07%, showing solid bullish momentum. Position size respects per‑asset and total exposure limits."
           }
         ]
+      },
+      {
+        "time": "2026-12-23T02:06:58.168814+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-23T01:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "HOLD",
+            "confidence": 0.6,
+            "reason": "Price is above both EMAs and 24h momentum is positive, but the position is already near the 25% max exposure limit and is slightly below entry price, so no additional action."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "BUY",
+            "confidence": 0.7,
+            "reason": "Positive 24h momentum, price above fast and slow EMAs indicating bullish trend, and there is sufficient cash and exposure capacity to open a new position within the 25% per‑asset limit."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "HOLD",
+            "confidence": 0.55,
+            "reason": "Momentum is positive but price is just below the fast EMA, suggesting weak short‑term weakness; with limited remaining exposure, it is safer to wait for clearer bullish confirmation."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-22T20:00:00+00:00",
+    "last_processed_candle": "2026-12-23T01:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -1145,17 +1185,27 @@
       {
         "time": "2026-12-22T21:57:02.827666+00:00",
         "equity": 99.664412
+      },
+      {
+        "time": "2026-12-23T02:06:58.422901+00:00",
+        "equity": 99.049742
       }
     ]
   },
   "Algorithmic Trader": {
-    "cash": 75.35701790255474,
+    "cash": 50.36288584780051,
     "positions": {
       "BTC-USD": {
         "quantity": 0.0005240517858292044,
         "entry_price": 47948.28,
         "entry_fee": 0.02512738176143873,
         "opened_at": "2026-12-22T21:57:00.433630+00:00"
+      },
+      "ETH-USD": {
+        "quantity": 0.01656735841756343,
+        "entry_price": 1507.13,
+        "entry_fee": 0.024969162891862372,
+        "opened_at": "2026-12-23T02:06:55.302025+00:00"
       }
     },
     "trades": [
@@ -1224,10 +1274,19 @@
         "quantity": 0.0005240517858292044,
         "value": 25.127381761438727,
         "fee": 0.02512738176143873
+      },
+      {
+        "time": "2026-12-23T02:06:55.302025+00:00",
+        "symbol": "ETH-USD",
+        "side": "BUY",
+        "price": 1507.13,
+        "quantity": 0.01656735841756343,
+        "value": 24.96916289186237,
+        "fee": 0.024969162891862372
       }
     ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-22T20:00:00+00:00",
+    "last_processed_candle": "2026-12-23T01:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -1356,6 +1415,10 @@
       {
         "time": "2026-12-22T21:57:02.827666+00:00",
         "equity": 100.486506
+      },
+      {
+        "time": "2026-12-23T02:06:58.422901+00:00",
+        "equity": 99.872898
       }
     ]
   }
