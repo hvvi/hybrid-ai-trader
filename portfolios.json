@@ -1,12 +1,18 @@
 {
   "AI Trader": {
-    "cash": 75.93351633873347,
+    "cash": 50.759558467877895,
     "positions": {
       "SOL-USD": {
         "quantity": 0.41007183086866766,
         "entry_price": 59.63,
         "entry_fee": 0.024452583274698653,
         "opened_at": "2026-12-24T07:55:53.593872+00:00"
+      },
+      "BTC-USD": {
+        "quantity": 0.0005196925064601723,
+        "entry_price": 48391.71,
+        "entry_fee": 0.025148809061793787,
+        "opened_at": "2026-12-24T20:52:51.531196+00:00"
       }
     },
     "trades": [
@@ -227,6 +233,15 @@
         "value": 26.051991484682475,
         "fee": 0.026051991484682475,
         "profit": 1.235517913980999
+      },
+      {
+        "time": "2026-12-24T20:52:51.531196+00:00",
+        "symbol": "BTC-USD",
+        "side": "BUY",
+        "price": 48391.71,
+        "quantity": 0.0005196925064601723,
+        "value": 25.148809061793784,
+        "fee": 0.025148809061793787
       }
     ],
     "created_at": "2026-12-14T15:32:06.705725+00:00",
@@ -1227,9 +1242,34 @@
             "reason": "EMA fast is above EMA slow and momentum is positive; the position is within the 25% limit and total exposure is acceptable after the ETH reduction, so no action is needed."
           }
         ]
+      },
+      {
+        "time": "2026-12-24T20:52:51.531177+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-24T19:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "BUY",
+            "confidence": 0.65,
+            "reason": "Positive 24h momentum (2.77%) and fast EMA above slow EMA indicate an uptrend; cash permits a $25‑size position within the 25% per‑asset limit."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.45,
+            "reason": "Momentum is positive but weaker than BTC; with limited cash and exposure already allocated, adding ETH would breach risk limits, so hold."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "HOLD",
+            "confidence": 0.5,
+            "reason": "Existing SOL position is modest; price is slightly above EMA with mild momentum, but cash is scarce and no strong signal to increase exposure."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-24T14:00:00+00:00",
+    "last_processed_candle": "2026-12-24T19:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -1386,6 +1426,10 @@
       {
         "time": "2026-12-24T15:37:15.322525+00:00",
         "equity": 101.152934
+      },
+      {
+        "time": "2026-12-24T20:52:51.716692+00:00",
+        "equity": 100.570981
       }
     ]
   },
@@ -1483,7 +1527,7 @@
       }
     ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-24T14:00:00+00:00",
+    "last_processed_candle": "2026-12-24T19:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -1640,6 +1684,10 @@
       {
         "time": "2026-12-24T15:37:15.322525+00:00",
         "equity": 102.523504
+      },
+      {
+        "time": "2026-12-24T20:52:51.716692+00:00",
+        "equity": 101.279528
       }
     ]
   }
