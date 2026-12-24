@@ -1,13 +1,7 @@
 {
   "AI Trader": {
-    "cash": 49.9500900019091,
+    "cash": 74.38461270350902,
     "positions": {
-      "BTC-USD": {
-        "quantity": 0.0005197644447465523,
-        "entry_price": 47948.28,
-        "entry_fee": 0.02492181113075222,
-        "opened_at": "2026-12-22T21:57:02.635664+00:00"
-      },
       "ETH-USD": {
         "quantity": 0.016428295803179768,
         "entry_price": 1507.5,
@@ -204,6 +198,16 @@
         "quantity": 0.016428295803179768,
         "value": 24.7656559232935,
         "fee": 0.0247656559232935
+      },
+      {
+        "time": "2026-12-24T01:41:08.897772+00:00",
+        "symbol": "BTC-USD",
+        "side": "SELL",
+        "price": 47057.82,
+        "quantity": 0.0005197644447465523,
+        "value": 24.458981683283206,
+        "fee": 0.024458981683283205,
+        "profit": -0.5122102402830535
       }
     ],
     "created_at": "2026-12-14T15:32:06.705725+00:00",
@@ -1129,9 +1133,34 @@
             "reason": "No existing position and cash is limited. Although EMA fast is above slow, the strong negative 24h momentum (-1.07) suggests downward pressure, so a new long entry is not justified at this time."
           }
         ]
+      },
+      {
+        "time": "2026-12-24T01:41:08.897759+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-24T00:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "SELL",
+            "confidence": 0.62,
+            "reason": "24h momentum is strongly negative (-0.98) despite a slight EMA bullish crossover; with the portfolio already near its total exposure limit, reducing this position lowers risk."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.53,
+            "reason": "Momentum is only mildly negative while fast EMA remains above slow EMA and price is above both, indicating limited upside; position is already at the per‑asset limit, so no new trade is taken."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "HOLD",
+            "confidence": 0.48,
+            "reason": "No existing position and total exposure is at the 50% cap; opening a new SOL trade would breach risk limits, and the signal is mixed (EMA bullish but momentum strongly negative)."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-23T20:00:00+00:00",
+    "last_processed_candle": "2026-12-24T00:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -1276,6 +1305,10 @@
       {
         "time": "2026-12-23T21:17:45.526108+00:00",
         "equity": 99.192965
+      },
+      {
+        "time": "2026-12-24T01:41:09.116261+00:00",
+        "equity": 99.476535
       }
     ]
   },
@@ -1373,7 +1406,7 @@
       }
     ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-23T20:00:00+00:00",
+    "last_processed_candle": "2026-12-24T00:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -1518,6 +1551,10 @@
       {
         "time": "2026-12-23T21:17:45.526108+00:00",
         "equity": 100.017322
+      },
+      {
+        "time": "2026-12-24T01:41:09.116261+00:00",
+        "equity": 100.327941
       }
     ]
   }
