@@ -1,6 +1,6 @@
 {
   "AI Trader": {
-    "cash": 51.03093862840683,
+    "cash": 51.04509099617415,
     "positions": {
       "SOL-USD": {
         "quantity": 0.41007183086866766,
@@ -8,11 +8,11 @@
         "entry_fee": 0.024452583274698653,
         "opened_at": "2026-12-24T07:55:53.593872+00:00"
       },
-      "ETH-USD": {
-        "quantity": 0.016208105674332222,
-        "entry_price": 1568.76,
-        "entry_fee": 0.025426627857665418,
-        "opened_at": "2026-12-25T07:39:35.986893+00:00"
+      "BTC-USD": {
+        "quantity": 0.0005146889728468976,
+        "entry_price": 49249.04,
+        "entry_fee": 0.02534793781129577,
+        "opened_at": "2026-12-25T15:16:00.478212+00:00"
       }
     },
     "trades": [
@@ -261,6 +261,25 @@
         "quantity": 0.016208105674332222,
         "value": 25.426627857665416,
         "fee": 0.025426627857665418
+      },
+      {
+        "time": "2026-12-25T15:16:00.478212+00:00",
+        "symbol": "ETH-USD",
+        "side": "SELL",
+        "price": 1567.91,
+        "quantity": 0.016208105674332222,
+        "value": 25.412850967842235,
+        "fee": 0.025412850967842238,
+        "profit": -0.06461636864868936
+      },
+      {
+        "time": "2026-12-25T15:16:00.478212+00:00",
+        "symbol": "BTC-USD",
+        "side": "BUY",
+        "price": 49249.04,
+        "quantity": 0.0005146889728468976,
+        "value": 25.347937811295772,
+        "fee": 0.02534793781129577
       }
     ],
     "created_at": "2026-12-14T15:32:06.705725+00:00",
@@ -1336,9 +1355,34 @@
             "reason": "Existing SOL position is near the 25% limit; momentum is positive but adding more would breach risk limits, so maintain current holding."
           }
         ]
+      },
+      {
+        "time": "2026-12-25T15:16:00.478202+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-25T14:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "BUY",
+            "confidence": 0.72,
+            "reason": "Strong 24h momentum (0.9) and fast EMA (49791) above slow EMA (49353) indicate upward trend; price is near EMA levels and cash allows a $25‑max position."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "SELL",
+            "confidence": 0.61,
+            "reason": "Low momentum (0.13) and price below fast EMA suggest weakening; existing position is at the risk limit and only a small unrealized gain, so closing reduces exposure."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "HOLD",
+            "confidence": 0.55,
+            "reason": "Momentum weak (0.13) and price slightly below fast EMA; position is already near the per‑asset limit, so staying put avoids unnecessary fees while monitoring for clearer signal."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-25T06:00:00+00:00",
+    "last_processed_candle": "2026-12-25T14:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -1507,6 +1551,10 @@
       {
         "time": "2026-12-25T07:39:36.186402+00:00",
         "equity": 101.683354
+      },
+      {
+        "time": "2026-12-25T15:16:00.790598+00:00",
+        "equity": 101.367807
       }
     ]
   },
@@ -1604,7 +1652,7 @@
       }
     ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-25T06:00:00+00:00",
+    "last_processed_candle": "2026-12-25T14:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -1773,6 +1821,10 @@
       {
         "time": "2026-12-25T07:39:36.186402+00:00",
         "equity": 102.323585
+      },
+      {
+        "time": "2026-12-25T15:16:00.790598+00:00",
+        "equity": 102.143657
       }
     ]
   }
