@@ -1,20 +1,7 @@
 {
   "AI Trader": {
-    "cash": 51.20907957779379,
-    "positions": {
-      "SOL-USD": {
-        "quantity": 0.41007183086866766,
-        "entry_price": 59.63,
-        "entry_fee": 0.024452583274698653,
-        "opened_at": "2026-12-24T07:55:53.593872+00:00"
-      },
-      "ETH-USD": {
-        "quantity": 0.016039480051673976,
-        "entry_price": 1586.91,
-        "entry_fee": 0.025453211288801954,
-        "opened_at": "2026-12-26T00:40:30.423044+00:00"
-      }
-    },
+    "cash": 100.64603486224932,
+    "positions": {},
     "trades": [
       {
         "time": "2026-12-17T08:53:00.831415+00:00",
@@ -299,6 +286,26 @@
         "quantity": 0.016039480051673976,
         "value": 25.453211288801953,
         "fee": 0.025453211288801954
+      },
+      {
+        "time": "2026-12-26T06:46:54.966948+00:00",
+        "symbol": "ETH-USD",
+        "side": "SELL",
+        "price": 1556.93,
+        "quantity": 0.016039480051673976,
+        "value": 24.972347676852763,
+        "fee": 0.024972347676852764,
+        "profit": -0.5312891709148424
+      },
+      {
+        "time": "2026-12-26T06:46:54.966948+00:00",
+        "symbol": "SOL-USD",
+        "side": "SELL",
+        "price": 59.78,
+        "quantity": 0.41007183086866766,
+        "value": 24.514094049328953,
+        "fee": 0.024514094049328954,
+        "profit": 0.012544097306271595
       }
     ],
     "created_at": "2026-12-14T15:32:06.705725+00:00",
@@ -1449,9 +1456,34 @@
             "reason": "Existing SOL position is near the max‑position limit but still within it. Price is just above EMAs with minimal momentum, providing limited upside; holding the position avoids breaching risk limits."
           }
         ]
+      },
+      {
+        "time": "2026-12-26T06:46:54.966937+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-26T05:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "HOLD",
+            "confidence": 0.5,
+            "reason": "Price is below both fast and slow EMAs and 24‑hour momentum is negative, indicating a downtrend, but there is no existing position and the signal is not strong enough to justify a new trade within the $12.8 position limit."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "SELL",
+            "confidence": 0.7,
+            "reason": "Existing ETH position is losing (~1.7% below entry) and price is below both EMAs with negative 24‑hour momentum, suggesting further downside; selling reduces exposure and aligns with the 25% per‑position limit."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "SELL",
+            "confidence": 0.75,
+            "reason": "SOL position is near the per‑position limit and the asset shows strong negative momentum (-2.97%) and price below both EMAs, indicating a bearish trend; exiting protects the modest unrealized gain and keeps total exposure within risk limits."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-25T23:00:00+00:00",
+    "last_processed_candle": "2026-12-26T05:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -1632,6 +1664,10 @@
       {
         "time": "2026-12-26T00:40:30.652533+00:00",
         "equity": 101.788675
+      },
+      {
+        "time": "2026-12-26T06:46:55.171236+00:00",
+        "equity": 100.646035
       }
     ]
   },
@@ -1729,7 +1765,7 @@
       }
     ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-25T23:00:00+00:00",
+    "last_processed_candle": "2026-12-26T05:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -1910,6 +1946,10 @@
       {
         "time": "2026-12-26T00:40:30.652533+00:00",
         "equity": 102.790765
+      },
+      {
+        "time": "2026-12-26T06:46:55.171236+00:00",
+        "equity": 101.778471
       }
     ]
   }
