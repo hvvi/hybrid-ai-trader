@@ -1,6 +1,6 @@
 {
   "AI Trader": {
-    "cash": 50.393272955654425,
+    "cash": 50.479821540962405,
     "positions": {
       "ETH-USD": {
         "quantity": 0.015893219078022644,
@@ -8,11 +8,11 @@
         "entry_fee": 0.02516150871556233,
         "opened_at": "2026-12-26T18:38:22.778532+00:00"
       },
-      "BTC-USD": {
-        "quantity": 0.000502052950162816,
-        "entry_price": 49877.31,
-        "entry_fee": 0.025041050631685324,
-        "opened_at": "2026-12-27T15:37:56.068667+00:00"
+      "SOL-USD": {
+        "quantity": 0.4102841293737305,
+        "entry_price": 60.91,
+        "entry_fee": 0.024990406320153924,
+        "opened_at": "2026-12-27T20:10:02.385757+00:00"
       }
     },
     "trades": [
@@ -337,6 +337,25 @@
         "quantity": 0.000502052950162816,
         "value": 25.041050631685323,
         "fee": 0.025041050631685324
+      },
+      {
+        "time": "2026-12-27T20:10:02.385757+00:00",
+        "symbol": "BTC-USD",
+        "side": "SELL",
+        "price": 50048.65,
+        "quantity": 0.000502052950162816,
+        "value": 25.12707238416622,
+        "fee": 0.02512707238416622,
+        "profit": 0.03585362946504844
+      },
+      {
+        "time": "2026-12-27T20:10:02.385757+00:00",
+        "symbol": "SOL-USD",
+        "side": "BUY",
+        "price": 60.91,
+        "quantity": 0.4102841293737305,
+        "value": 24.990406320153923,
+        "fee": 0.024990406320153924
       }
     ],
     "created_at": "2026-12-14T15:32:06.705725+00:00",
@@ -1662,9 +1681,34 @@
             "reason": "24h momentum weak (0.55) despite price near EMAs; no clear upside and limited cash, so best to stay out of a new position."
           }
         ]
+      },
+      {
+        "time": "2026-12-27T20:10:02.385746+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-27T19:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "SELL",
+            "confidence": 0.71,
+            "reason": "BTC position slightly exceeds the 25% max‑position limit and contributes to total exposure >50%; selling reduces risk while still holding a bullish asset."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.62,
+            "reason": "ETH shows strong 24h momentum and EMA bullish crossover; position is within limits after BTC sale, so keeping it maintains upside without adding risk."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "BUY",
+            "confidence": 0.66,
+            "reason": "SOL also displays bullish momentum and EMA alignment; with cash freed from BTC sale we can open a new position up to the 25% limit while keeping total exposure at the 50% threshold."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-27T14:00:00+00:00",
+    "last_processed_candle": "2026-12-27T19:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -1873,6 +1917,10 @@
       {
         "time": "2026-12-27T15:37:56.268262+00:00",
         "equity": 100.786864
+      },
+      {
+        "time": "2026-12-27T20:10:02.583596+00:00",
+        "equity": 100.959802
       }
     ]
   },
@@ -2008,7 +2056,7 @@
       }
     ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-27T14:00:00+00:00",
+    "last_processed_candle": "2026-12-27T19:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -2217,6 +2265,10 @@
       {
         "time": "2026-12-27T15:37:56.268262+00:00",
         "equity": 102.177518
+      },
+      {
+        "time": "2026-12-27T20:10:02.583596+00:00",
+        "equity": 102.407471
       }
     ]
   }
