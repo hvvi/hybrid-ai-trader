@@ -1572,9 +1572,34 @@
             "reason": "Momentum is -2.14% and fast EMA is below slow EMA, indicating bearish pressure; with no current position and limited cash, opening a new trade is not justified."
           }
         ]
+      },
+      {
+        "time": "2026-12-27T01:54:02.975631+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-27T00:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "HOLD",
+            "confidence": 0.6,
+            "reason": "24h momentum is negative and the fast EMA is slightly below the slow EMA, indicating a weak downtrend; no existing position and cash is limited, so no entry is justified."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.55,
+            "reason": "Existing ETH position is already near the 25% per‑asset limit; momentum is slightly negative but the fast EMA is just above the slow EMA, suggesting no strong signal to add or exit."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "HOLD",
+            "confidence": 0.6,
+            "reason": "Momentum is strongly negative and the fast EMA is below the slow EMA, indicating a downtrend; with insufficient cash to open a new position within the risk limits, the prudent choice is to hold."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-26T21:00:00+00:00",
+    "last_processed_candle": "2026-12-27T00:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -1771,6 +1796,10 @@
       {
         "time": "2026-12-26T22:29:03.661662+00:00",
         "equity": 100.418553
+      },
+      {
+        "time": "2026-12-27T01:54:03.156660+00:00",
+        "equity": 100.562545
       }
     ]
   },
@@ -1875,7 +1904,7 @@
       }
     ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-26T21:00:00+00:00",
+    "last_processed_candle": "2026-12-27T00:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -2071,6 +2100,10 @@
       },
       {
         "time": "2026-12-26T22:29:03.661662+00:00",
+        "equity": 102.248968
+      },
+      {
+        "time": "2026-12-27T01:54:03.156660+00:00",
         "equity": 102.248968
       }
     ]
