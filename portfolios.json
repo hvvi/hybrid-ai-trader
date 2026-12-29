@@ -1854,9 +1854,34 @@
             "reason": "Strong momentum and EMA fast above EMA slow with price near the fast EMA suggest bullish momentum; a confident small long position is warranted within exposure limits."
           }
         ]
+      },
+      {
+        "time": "2026-12-29T16:32:20.598031+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-29T15:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "HOLD",
+            "confidence": 0.6,
+            "reason": "Negative 24h momentum and fast EMA below slow EMA indicate a downtrend; no existing position and limited cash discourage opening a trade."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.55,
+            "reason": "Momentum is slightly positive but fast EMA remains below slow EMA, showing mixed signals; without a clear trend, the evidence is weak for a new position."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "HOLD",
+            "confidence": 0.7,
+            "reason": "Existing long is modestly profitable, momentum is strongly positive and fast EMA is above slow EMA, supporting continuation; position already near the $25 limit, so no additional buying."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-29T07:00:00+00:00",
+    "last_processed_candle": "2026-12-29T15:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -2089,6 +2114,10 @@
       {
         "time": "2026-12-29T08:07:11.194676+00:00",
         "equity": 99.964564
+      },
+      {
+        "time": "2026-12-29T16:32:20.937717+00:00",
+        "equity": 99.985612
       }
     ]
   },
@@ -2247,7 +2276,7 @@
       }
     ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-29T07:00:00+00:00",
+    "last_processed_candle": "2026-12-29T15:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -2480,6 +2509,10 @@
       {
         "time": "2026-12-29T08:07:11.194676+00:00",
         "equity": 100.720229
+      },
+      {
+        "time": "2026-12-29T16:32:20.937717+00:00",
+        "equity": 100.741431
       }
     ]
   }
