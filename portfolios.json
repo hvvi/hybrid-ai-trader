@@ -1,7 +1,14 @@
 {
   "AI Trader": {
-    "cash": 100.00219324932516,
-    "positions": {},
+    "cash": 74.97664438868154,
+    "positions": {
+      "SOL-USD": {
+        "quantity": 0.4209555196553509,
+        "entry_price": 59.39,
+        "entry_fee": 0.02500054831233129,
+        "opened_at": "2026-12-29T08:07:10.993284+00:00"
+      }
+    },
     "trades": [
       {
         "time": "2026-12-17T08:53:00.831415+00:00",
@@ -363,6 +370,15 @@
         "value": 24.50627104749292,
         "fee": 0.02450627104749292,
         "profit": -0.5336319500286493
+      },
+      {
+        "time": "2026-12-29T08:07:10.993284+00:00",
+        "symbol": "SOL-USD",
+        "side": "BUY",
+        "price": 59.39,
+        "quantity": 0.4209555196553509,
+        "value": 25.00054831233129,
+        "fee": 0.02500054831233129
       }
     ],
     "created_at": "2026-12-14T15:32:06.705725+00:00",
@@ -1813,9 +1829,34 @@
             "reason": "Positive momentum is offset by fast EMA remaining below slow EMA, giving mixed signals; better to wait for clearer bullish confirmation."
           }
         ]
+      },
+      {
+        "time": "2026-12-29T08:07:10.993273+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-29T07:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "HOLD",
+            "confidence": 0.45,
+            "reason": "Price is below both EMAs and 24h momentum is neutral, offering no clear bullish signal."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "BUY",
+            "confidence": 0.6,
+            "reason": "24h momentum is positive and EMA fast is above EMA slow, indicating upward bias despite price being slightly below the EMAs; a modest long position fits the risk limits."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "BUY",
+            "confidence": 0.7,
+            "reason": "Strong momentum and EMA fast above EMA slow with price near the fast EMA suggest bullish momentum; a confident small long position is warranted within exposure limits."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-28T23:00:00+00:00",
+    "last_processed_candle": "2026-12-29T07:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -2044,12 +2085,23 @@
       {
         "time": "2026-12-29T00:57:07.252975+00:00",
         "equity": 100.002193
+      },
+      {
+        "time": "2026-12-29T08:07:11.194676+00:00",
+        "equity": 99.964564
       }
     ]
   },
   "Algorithmic Trader": {
-    "cash": 100.76662267911414,
-    "positions": {},
+    "cash": 75.54977535366582,
+    "positions": {
+      "SOL-USD": {
+        "quantity": 0.42403056168622344,
+        "entry_price": 59.41,
+        "entry_fee": 0.025191655669778535,
+        "opened_at": "2026-12-29T08:07:08.579556+00:00"
+      }
+    },
     "trades": [
       {
         "time": "2026-12-17T08:52:57.862555+00:00",
@@ -2183,10 +2235,19 @@
         "value": 24.797260775341027,
         "fee": 0.024797260775341026,
         "profit": -0.800822101508448
+      },
+      {
+        "time": "2026-12-29T08:07:08.579556+00:00",
+        "symbol": "SOL-USD",
+        "side": "BUY",
+        "price": 59.41,
+        "quantity": 0.42403056168622344,
+        "value": 25.191655669778534,
+        "fee": 0.025191655669778535
       }
     ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-28T23:00:00+00:00",
+    "last_processed_candle": "2026-12-29T07:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -2415,6 +2476,10 @@
       {
         "time": "2026-12-29T00:57:07.252975+00:00",
         "equity": 100.766623
+      },
+      {
+        "time": "2026-12-29T08:07:11.194676+00:00",
+        "equity": 100.720229
       }
     ]
   }
