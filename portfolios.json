@@ -1,12 +1,18 @@
 {
   "AI Trader": {
-    "cash": 74.90762648754112,
+    "cash": 50.01765297766656,
     "positions": {
       "ETH-USD": {
         "quantity": 0.01589599421760934,
         "entry_price": 1571.31,
         "entry_fee": 0.02497753467407173,
         "opened_at": "2026-12-30T10:31:27.353583+00:00"
+      },
+      "BTC-USD": {
+        "quantity": 0.0004994214128527611,
+        "entry_price": 49787.83,
+        "entry_fee": 0.024865108401473088,
+        "opened_at": "2026-12-30T23:32:10.392207+00:00"
       }
     },
     "trades": [
@@ -398,6 +404,15 @@
         "quantity": 0.01589599421760934,
         "value": 24.97753467407173,
         "fee": 0.02497753467407173
+      },
+      {
+        "time": "2026-12-30T23:32:10.392207+00:00",
+        "symbol": "BTC-USD",
+        "side": "BUY",
+        "price": 49787.83,
+        "quantity": 0.0004994214128527611,
+        "value": 24.865108401473087,
+        "fee": 0.024865108401473088
       }
     ],
     "created_at": "2026-12-14T15:32:06.705725+00:00",
@@ -1998,9 +2013,34 @@
             "reason": "Negative 24h momentum and price below both fast and slow EMAs signal bearish pressure; with no position, the prudent choice is to stay out."
           }
         ]
+      },
+      {
+        "time": "2026-12-30T23:32:10.392194+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-30T22:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "BUY",
+            "confidence": 0.72,
+            "reason": "Price is above both fast and slow EMA and 24h momentum is strong (+3.09%); buying up to $25 keeps the position within the 25% per‑asset limit and total exposure stays under the 50% portfolio limit."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.85,
+            "reason": "Existing long position is still above its EMAs with positive momentum; no reason to close or add given the exposure caps."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "HOLD",
+            "confidence": 0.45,
+            "reason": "Momentum is weak and total exposure would exceed the 50% limit if a new SOL position were added after the BTC purchase."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-30T16:00:00+00:00",
+    "last_processed_candle": "2026-12-30T22:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -2253,6 +2293,10 @@
       {
         "time": "2026-12-30T17:59:39.647179+00:00",
         "equity": 99.658643
+      },
+      {
+        "time": "2026-12-30T23:32:10.567098+00:00",
+        "equity": 100.044336
       }
     ]
   },
@@ -2426,7 +2470,7 @@
       }
     ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-30T16:00:00+00:00",
+    "last_processed_candle": "2026-12-30T22:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -2679,6 +2723,10 @@
       {
         "time": "2026-12-30T17:59:39.647179+00:00",
         "equity": 100.467098
+      },
+      {
+        "time": "2026-12-30T23:32:10.567098+00:00",
+        "equity": 101.384922
       }
     ]
   }
