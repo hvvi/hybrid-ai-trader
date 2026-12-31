@@ -1,18 +1,12 @@
 {
   "AI Trader": {
-    "cash": 50.01765297766656,
+    "cash": 75.46395677061989,
     "positions": {
       "ETH-USD": {
         "quantity": 0.01589599421760934,
         "entry_price": 1571.31,
         "entry_fee": 0.02497753467407173,
         "opened_at": "2026-12-30T10:31:27.353583+00:00"
-      },
-      "BTC-USD": {
-        "quantity": 0.0004994214128527611,
-        "entry_price": 49787.83,
-        "entry_fee": 0.024865108401473088,
-        "opened_at": "2026-12-30T23:32:10.392207+00:00"
       }
     },
     "trades": [
@@ -413,6 +407,16 @@
         "quantity": 0.0004994214128527611,
         "value": 24.865108401473087,
         "fee": 0.024865108401473088
+      },
+      {
+        "time": "2026-12-31T11:57:01.541603+00:00",
+        "symbol": "BTC-USD",
+        "side": "SELL",
+        "price": 51002.57,
+        "quantity": 0.0004994214128527611,
+        "value": 25.471775568521846,
+        "fee": 0.025471775568521846,
+        "profit": 0.5563302830787613
       }
     ],
     "created_at": "2026-12-14T15:32:06.705725+00:00",
@@ -2038,9 +2042,34 @@
             "reason": "Momentum is weak and total exposure would exceed the 50% limit if a new SOL position were added after the BTC purchase."
           }
         ]
+      },
+      {
+        "time": "2026-12-31T11:57:01.541593+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2026-12-31T10:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "SELL",
+            "confidence": 0.71,
+            "reason": "Current total exposure exceeds the 50% limit; selling a small fraction (~$0.65) brings exposure back within limits while preserving the bullish trend."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.62,
+            "reason": "Positive momentum and price above both EMAs indicate continued upside, but cash and exposure limits prevent additional buying and no downside signal to exit."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "HOLD",
+            "confidence": 0.48,
+            "reason": "Momentum is weak and price is essentially at the fast EMA; with limited cash and exposure already maxed, there is insufficient conviction to open a new position."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2026-12-30T22:00:00+00:00",
+    "last_processed_candle": "2026-12-31T10:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -2301,6 +2330,10 @@
       {
         "time": "2026-12-31T03:51:54.792843+00:00",
         "equity": 101.656906
+      },
+      {
+        "time": "2026-12-31T11:57:01.793967+00:00",
+        "equity": 101.530049
       }
     ]
   },
@@ -2474,7 +2507,7 @@
       }
     ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2026-12-31T02:00:00+00:00",
+    "last_processed_candle": "2026-12-31T10:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -2735,6 +2768,10 @@
       {
         "time": "2026-12-31T03:51:54.792843+00:00",
         "equity": 102.889313
+      },
+      {
+        "time": "2026-12-31T11:57:01.793967+00:00",
+        "equity": 102.874777
       }
     ]
   }
