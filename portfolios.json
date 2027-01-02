@@ -1,14 +1,7 @@
 {
   "AI Trader": {
-    "cash": 75.77590779754388,
-    "positions": {
-      "SOL-USD": {
-        "quantity": 0.4169481565227126,
-        "entry_price": 60.6,
-        "entry_fee": 0.025267058285276384,
-        "opened_at": "2027-01-01T16:47:57.524123+00:00"
-      }
-    },
+    "cash": 99.86390757736064,
+    "positions": {},
     "trades": [
       {
         "time": "2026-12-17T08:53:00.831415+00:00",
@@ -436,6 +429,16 @@
         "quantity": 0.4169481565227126,
         "value": 25.267058285276384,
         "fee": 0.025267058285276384
+      },
+      {
+        "time": "2027-01-02T02:55:00.972804+00:00",
+        "symbol": "SOL-USD",
+        "side": "SELL",
+        "price": 57.83,
+        "quantity": 0.4169481565227126,
+        "value": 24.11211189170847,
+        "fee": 0.02411211189170847,
+        "profit": -1.2043255637448986
       }
     ],
     "created_at": "2026-12-14T15:32:06.705725+00:00",
@@ -2211,9 +2214,34 @@
             "reason": "Existing long position is near the maximum allowed exposure; price is below entry and EMAs, but risk limits prevent adding more, and evidence to exit is not strong enough, so hold the current position."
           }
         ]
+      },
+      {
+        "time": "2027-01-02T02:55:00.972792+00:00",
+        "model": "openai/gpt-oss-120b",
+        "candle_time": "2027-01-02T01:00:00+00:00",
+        "decisions": [
+          {
+            "symbol": "BTC-USD",
+            "action": "HOLD",
+            "confidence": 0.6,
+            "reason": "24h momentum is -4.04% and price is below both fast (48048) and slow (48633) EMAs, indicating a downtrend; no existing position and buying would only add a small exposure, so evidence to enter is weak."
+          },
+          {
+            "symbol": "ETH-USD",
+            "action": "HOLD",
+            "confidence": 0.6,
+            "reason": "24h momentum is -2.48% and price is below fast (1575) and slow (1589) EMAs, suggesting bearish pressure; with no current position, the signal to buy is not strong enough."
+          },
+          {
+            "symbol": "SOL-USD",
+            "action": "SELL",
+            "confidence": 0.75,
+            "reason": "Existing position (~$24.2) is near the $25 limit; price has fallen to $58.12 from entry $60.60, momentum is -2.32% and price is below both EMAs, indicating continued downside, so closing the position reduces exposure to a losing trade."
+          }
+        ]
       }
     ],
-    "last_processed_candle": "2027-01-01T21:00:00+00:00",
+    "last_processed_candle": "2027-01-02T01:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -2498,19 +2526,16 @@
       {
         "time": "2027-01-01T22:33:14.981676+00:00",
         "equity": 100.492595
+      },
+      {
+        "time": "2027-01-02T02:55:01.150595+00:00",
+        "equity": 99.863908
       }
     ]
   },
   "Algorithmic Trader": {
-    "cash": 76.1146360425888,
-    "positions": {
-      "SOL-USD": {
-        "quantity": 0.41874286997711113,
-        "entry_price": 60.61,
-        "entry_fee": 0.025380005349312704,
-        "opened_at": "2027-01-01T16:47:54.627671+00:00"
-      }
-    },
+    "cash": 100.30632031319436,
+    "positions": {},
     "trades": [
       {
         "time": "2026-12-17T08:52:57.862555+00:00",
@@ -2691,10 +2716,20 @@
         "quantity": 0.41874286997711113,
         "value": 25.380005349312704,
         "fee": 0.025380005349312704
+      },
+      {
+        "time": "2027-01-02T02:54:59.016686+00:00",
+        "symbol": "SOL-USD",
+        "side": "SELL",
+        "price": 57.83,
+        "quantity": 0.41874286997711113,
+        "value": 24.215900170776337,
+        "fee": 0.024215900170776336,
+        "profit": -1.2137010840564564
       }
     ],
     "created_at": "2026-12-14T15:32:06.705756+00:00",
-    "last_processed_candle": "2027-01-01T21:00:00+00:00",
+    "last_processed_candle": "2027-01-02T01:00:00+00:00",
     "equity_history": [
       {
         "time": "2026-12-14T18:44:18.537253+00:00",
@@ -2979,6 +3014,10 @@
       {
         "time": "2027-01-01T22:33:14.981676+00:00",
         "equity": 100.937713
+      },
+      {
+        "time": "2027-01-02T02:55:01.150595+00:00",
+        "equity": 100.30632
       }
     ]
   }
